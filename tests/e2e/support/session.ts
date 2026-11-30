@@ -11,8 +11,24 @@ const opening = openings.find((candidate) => candidate.id === "test-opening");
 if (opening === undefined) throw new Error("Ouverture de test introuvable dans le contenu généré");
 export const OPENING: Opening = opening;
 
+/**
+ * Attend deux images : les événements `scroll` en attente sont alors distribués.
+ *
+ * chessground garde en cache la position de l'échiquier à l'écran et ne
+ * l'invalide qu'à l'événement `scroll`, émis à l'image suivante. Sur mobile,
+ * cliquer sur « Ligne suivante » fait défiler la page, puis la page raccourcit
+ * et remonte : un clic envoyé avant cet événement serait placé avec l'ancienne
+ * position et manquerait sa case (constaté en CI, machine chargée).
+ */
+async function settleLayout(page: Page) {
+  await page.evaluate(
+    () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+  );
+}
+
 /** Clique au centre d'une case (échiquier orienté côté Blancs). */
 export async function clickSquare(page: Page, square: string) {
+  await settleLayout(page);
   const board = page.getByRole("application", { name: "Échiquier" });
   const box = await board.boundingBox();
   if (box === null) throw new Error("Échiquier introuvable");

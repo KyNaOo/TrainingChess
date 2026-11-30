@@ -19,7 +19,11 @@ export interface SessionStore {
   context: SessionContext;
   state: SessionState;
   dispatch: (event: SessionEvent) => void;
-  /** Démarre l'entraînement avec la file mélangée par la graine reçue à la création du store. */
+  /**
+   * Démarre l'entraînement avec la file mélangée par la graine reçue à la
+   * création du store. Après « Recommencer », la graine est décalée d'un cran :
+   * le nouvel entraînement suit un autre ordre, toujours reproductible.
+   */
   startTraining: () => void;
 }
 
@@ -32,6 +36,7 @@ export type SessionStoreApi = StoreApi<SessionStore>;
 
 export function createSessionStore(context: SessionContext, { seed }: SessionStoreOptions): SessionStoreApi {
   return createStore<SessionStore>()((set, get) => {
+    let trainingRound = 0;
     const dispatch = (event: SessionEvent) => {
       const current = get().state;
       const next = transition(context, current, event);
@@ -42,8 +47,11 @@ export function createSessionStore(context: SessionContext, { seed }: SessionSto
       context,
       state: initialSessionState(),
       dispatch,
-      startTraining: () =>
-        dispatch({ type: "start-training", order: initialTrainingOrder(context.lines.length, seed) }),
+      startTraining: () => {
+        const before = get().state;
+        dispatch({ type: "start-training", order: initialTrainingOrder(context.lines.length, seed + trainingRound) });
+        if (get().state !== before) trainingRound += 1;
+      },
     };
   });
 }

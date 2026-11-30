@@ -70,6 +70,29 @@ describe("createSessionStore", () => {
     expect([state.current.lineIndex, ...state.queue]).toEqual(initialTrainingOrder(3, 42));
   });
 
+  it("après « Recommencer », le nouvel entraînement suit la graine suivante", () => {
+    const store = createSessionStore(CONTEXT, { seed: 42 });
+    const { dispatch } = store.getState();
+    const order = () => {
+      const state = store.getState().state;
+      if (state.phase !== "train") throw new Error("phase attendue : train");
+      return [state.current.lineIndex, ...state.queue];
+    };
+
+    // Un appel ignoré (hors Apprendre) ne consomme pas de graine.
+    store.getState().startTraining();
+    dispatch({ type: "start-learning" });
+    store.getState().startTraining();
+    expect(order()).toEqual(initialTrainingOrder(3, 42));
+
+    // Fin de session simulée, puis « Recommencer ».
+    store.setState({ state: { phase: "summary", attempts: [] } });
+    dispatch({ type: "restart" });
+    dispatch({ type: "start-learning" });
+    store.getState().startTraining();
+    expect(order()).toEqual(initialTrainingOrder(3, 43));
+  });
+
   it("chaque store a son propre état (une session par page)", () => {
     const a = createSessionStore(CONTEXT, { seed: 1 });
     const b = createSessionStore(CONTEXT, { seed: 1 });

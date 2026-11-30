@@ -124,9 +124,18 @@ export const strings = {
     pendingBadge: "Contenu en cours de relecture",
   },
 
+  /** Écran de fin. */
   summary: {
+    title: "Session terminée",
     successRate: "Taux de réussite",
+    /** Suivi de « X sur Y ». */
+    movesFoundFirstTry: "coups trouvés du premier coup sur",
+    noMoves: "—",
     mostMissedLines: "Lignes les plus ratées",
+    /** Suivi du nombre de passages ratés : « ratée 2 fois ». */
+    missedTimes: "ratée",
+    times: "fois",
+    noMissedLine: "Aucune ligne ratée : toutes réussies du premier coup.",
     restart: "Recommencer",
     chooseAnotherOpening: "Choisir une autre ouverture",
   },

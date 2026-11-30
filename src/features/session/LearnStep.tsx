@@ -17,6 +17,7 @@ import {
 } from "@/domain/session/machine";
 import { Board } from "@/features/board/Board";
 import { strings } from "@/lib/strings";
+import { buttonClass, primaryButtonClass } from "./styles";
 
 type LearnState = Extract<SessionState, { phase: "learn" }>;
 
@@ -34,9 +35,6 @@ function isTypingTarget(target: EventTarget | null): boolean {
     (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName))
   );
 }
-
-const buttonClass =
-  "rounded-md px-4 py-2 font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700";
 
 /**
  * Étape « Apprendre » : les lignes dans l'ordre, coup par coup. Les coups
@@ -163,7 +161,7 @@ export function LearnStep({ opening, state, dispatch, onStartTraining }: LearnSt
           <button
             type="button"
             onClick={isLastLearnLine(opening, state) ? onStartTraining : () => dispatch({ type: "next-line" })}
-            className={`${buttonClass} bg-emerald-700 py-3 text-white hover:bg-emerald-800`}
+            className={primaryButtonClass}
           >
             {isLastLearnLine(opening, state) ? strings.learn.startTraining : strings.learn.nextLine}
           </button>

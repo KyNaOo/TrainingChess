@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 import { useStore } from "zustand";
 import type { Opening } from "@/domain/content/schema";
-import { currentFen, isPlayerTurn, lastMove } from "@/domain/session/machine";
-import { Board } from "@/features/board/Board";
 import { strings } from "@/lib/strings";
 import { startOpponentAutoplay, type Timers } from "./autoplay";
 import { StepIndicator } from "./StepIndicator";
 import { LearnStep } from "./LearnStep";
+import { TrainStep } from "./TrainStep";
 import { createSessionStore } from "./store";
 import { UnderstandStep } from "./UnderstandStep";
 
@@ -30,7 +29,7 @@ export interface SessionViewProps {
  * Session d'une ouverture. L'état vit dans un store créé au montage, en
  * mémoire seulement : recharger la page recommence la session.
  *
- * Les étapes S'entraîner et Bilan viennent se brancher ici (issues #15 et #16).
+ * L'étape Bilan vient se brancher ici (issue #16).
  */
 export function SessionView({ opening }: SessionViewProps) {
   const [store] = useState(() => createSessionStore(opening, { seed: randomSeed() }));
@@ -40,8 +39,6 @@ export function SessionView({ opening }: SessionViewProps) {
 
   useEffect(() => startOpponentAutoplay(store, browserTimers), [store]);
 
-  const playerTurn = isPlayerTurn(opening, state);
-
   return (
     <section className="flex flex-col gap-6" data-phase={state.phase}>
       <StepIndicator phase={state.phase} />
@@ -49,17 +46,11 @@ export function SessionView({ opening }: SessionViewProps) {
         <UnderstandStep opening={opening} onStart={() => dispatch({ type: "start-learning" })} />
       ) : state.phase === "learn" ? (
         <LearnStep opening={opening} state={state} dispatch={dispatch} onStartTraining={startTraining} />
+      ) : state.phase === "train" ? (
+        <TrainStep opening={opening} state={state} dispatch={dispatch} />
       ) : (
-        <div className="w-full max-w-[min(100%,32rem)] self-center">
-          <Board
-            fen={currentFen(opening, state)}
-            orientation={opening.side}
-            ariaLabel={strings.board.ariaLabel}
-            playerColor={playerTurn ? opening.side : undefined}
-            onMove={(uci) => dispatch({ type: "play", uci })}
-            lastMove={lastMove(opening, state)?.uci ?? null}
-          />
-        </div>
+        // Écran de fin : issue #16.
+        <h2 className="text-xl font-semibold">{strings.steps.summary}</h2>
       )}
     </section>
   );

@@ -305,6 +305,16 @@ export function isLastLearnLine(context: SessionContext, state: SessionState): b
   return state.phase === "learn" && state.lineIndex === context.lines.length - 1;
 }
 
+/**
+ * S'entraîner : lignes qu'il reste à réussir, ligne en cours comprise tant
+ * qu'elle n'est pas terminée. Une ligne ratée, remise en fin de file, compte
+ * encore. 0 = dernière ligne réussie, la suivante mène au bilan.
+ */
+export function remainingLines(context: SessionContext, state: SessionState): number {
+  if (state.phase !== "train") return 0;
+  return state.queue.length + (isLineComplete(context, state) ? 0 : 1);
+}
+
 function currentLineIndex(state: SessionState): number | undefined {
   if (state.phase === "learn") return state.lineIndex;
   if (state.phase === "train") return state.current.lineIndex;

@@ -14,6 +14,7 @@ import {
   isPlayerTurn,
   lastMove,
   nextMove,
+  remainingLines,
   type SessionContext,
   type SessionEvent,
   type SessionState,
@@ -291,6 +292,57 @@ describe("transition — S'entraîner", () => {
     expect(isOpponentTurn(BLACK, state)).toBe(true);
     const after = expectPhase(run(BLACK, [advance, play("d7d5")], state), "train");
     expect(after.current).toMatchObject({ ply: 2, movesFoundFirstTry: 1 });
+  });
+});
+
+describe("remainingLines", () => {
+  it("compte la ligne en cours jusqu'à sa fin, et la ligne ratée remise en file", () => {
+    const training = run(WHITE, [{ type: "start-learning" }, startTraining(0, 1, 2)]);
+    expect(remainingLines(WHITE, training)).toBe(3);
+
+    const failed = run(WHITE, [play("a2a3"), play("a2a4"), ...solve(WHITE, 0)], training);
+    expect(remainingLines(WHITE, failed)).toBe(3);
+
+    const nextOne = run(WHITE, [nextLine, ...solve(WHITE, 1)], failed);
+    expect(remainingLines(WHITE, nextOne)).toBe(2);
+
+    const last = run(WHITE, [nextLine, ...solve(WHITE, 2), nextLine, ...solve(WHITE, 0)], nextOne);
+    expect(remainingLines(WHITE, last)).toBe(0);
+    expect(transition(WHITE, last, nextLine).phase).toBe("summary");
+  });
+
+  it("vaut 0 hors S'entraîner", () => {
+    expect(remainingLines(WHITE, initialSessionState())).toBe(0);
+    expect(remainingLines(WHITE, run(WHITE, [{ type: "start-learning" }]))).toBe(0);
+  });
+});
+
+describe("transition — promotion", () => {
+  // 1. e4 d5 2. exd5 c6 3. dxc6 Nf6 4. cxb7 Nbd7 5. bxa8=Q : le joueur doit choisir la dame.
+  const PROMOTION: SessionContext = {
+    side: "white",
+    lines: [line("P", ["e4", "d5", "exd5", "c6", "dxc6", "Nf6", "cxb7", "Nbd7", "bxa8=Q"])],
+  };
+
+  it("la pièce de promotion fait partie du coup attendu", () => {
+    const beforePromotion = run(PROMOTION, [
+      { type: "start-learning" },
+      startTraining(0),
+      play("e2e4"),
+      advance,
+      play("e4d5"),
+      advance,
+      play("d5c6"),
+      advance,
+      play("c6b7"),
+      advance,
+    ]);
+    const wrongPiece = expectPhase(transition(PROMOTION, beforePromotion, play("b7a8n")), "train");
+    expect(wrongPiece.current.feedback).toEqual({ kind: "retry" });
+
+    const done = run(PROMOTION, [play("b7a8q")], wrongPiece);
+    expect(isLineComplete(PROMOTION, done)).toBe(true);
+    expect(lastMove(PROMOTION, done)?.san).toBe("bxa8=Q");
   });
 });
 

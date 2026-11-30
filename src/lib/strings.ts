@@ -75,6 +75,18 @@ export const strings = {
     keyboardHint: "Les touches ← et → permettent de revoir les coups.",
   },
 
+  /** Étape « S'entraîner ». */
+  train: {
+    remaining: "Lignes restantes",
+    yourMove: "À vous de jouer : retrouvez le coup suivant.",
+    opponentMove: "L'adversaire joue…",
+    reveal: "Pas tout à fait : la flèche montre le bon coup, jouez-le.",
+    lineSucceeded: "Ligne réussie",
+    lineFailed: "Ligne à revoir : elle reviendra en fin de file",
+    nextLine: "Ligne suivante",
+    showSummary: "Voir le bilan",
+  },
+
   /** Retours sur un coup, annoncés via `aria-live`. */
   feedback: {
     correct: "Bon coup",

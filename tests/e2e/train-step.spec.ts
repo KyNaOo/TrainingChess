@@ -1,41 +1,15 @@
-import { expect, type Page, test } from "@playwright/test";
-import { finishLearnStep, lineAt, OPENING, playUci } from "./support/session";
-
-const trainStep = (page: Page) => page.getByTestId("train-step");
-const feedback = (page: Page) => page.getByTestId("feedback");
-const remaining = (page: Page) => page.getByTestId("queue-remaining");
-/** Flèches et cases surlignées dessinées par chessground. */
-const shapes = (page: Page) => page.locator(".cg-shapes line, .cg-shapes circle");
-
-/** Ligne en cours : l'ordre de la file est mélangé par une graine aléatoire. */
-async function currentLineIndex(page: Page): Promise<number> {
-  return Number(await trainStep(page).getAttribute("data-line-index"));
-}
-
-/** Deux mauvais coups sur le premier coup du joueur (le premier coup attendu de chaque ligne est 1. e4). */
-async function missFirstMove(page: Page) {
-  await expect(trainStep(page)).toHaveAttribute("data-ply", "0");
-  await playUci(page, "d2d4");
-  await expect(feedback(page)).toHaveText("Pas tout à fait");
-  await expect(page.locator(".cg-shapes line")).toHaveCount(0);
-  await playUci(page, "a2a3");
-  await expect(feedback(page)).toHaveText("Pas tout à fait : la flèche montre le bon coup, jouez-le.");
-  await expect(feedback(page)).toHaveAttribute("data-kind", "reveal");
-  await expect(page.locator(".cg-shapes line")).toHaveCount(1);
-}
-
-/** S'entraîner : joue la ligne en cours jusqu'au bout, éventuellement en ratant le premier coup. */
-async function playTrainLine(page: Page, { miss = false } = {}): Promise<number> {
-  const lineIndex = await currentLineIndex(page);
-  if (miss) await missFirstMove(page);
-  for (const [ply, move] of lineAt(lineIndex).moves.entries()) {
-    if (move.side !== OPENING.side) continue;
-    await expect(trainStep(page)).toHaveAttribute("data-ply", String(ply));
-    await playUci(page, move.uci);
-  }
-  await expect(page.getByTestId("line-result")).toBeVisible();
-  return lineIndex;
-}
+import { expect, test } from "@playwright/test";
+import {
+  feedback,
+  finishLearnStep,
+  lineAt,
+  OPENING,
+  playTrainLine,
+  playUci,
+  remaining,
+  shapes,
+  trainStep,
+} from "./support/session";
 
 test.beforeEach(async ({ page }) => {
   await finishLearnStep(page);

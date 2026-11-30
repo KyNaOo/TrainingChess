@@ -3,9 +3,9 @@
 import { useEffect, useState } from "react";
 import { useStore } from "zustand";
 import type { Opening } from "@/domain/content/schema";
-import { strings } from "@/lib/strings";
 import { startOpponentAutoplay, type Timers } from "./autoplay";
 import { StepIndicator } from "./StepIndicator";
+import { SummaryStep } from "./SummaryStep";
 import { LearnStep } from "./LearnStep";
 import { TrainStep } from "./TrainStep";
 import { createSessionStore } from "./store";
@@ -28,8 +28,7 @@ export interface SessionViewProps {
 /**
  * Session d'une ouverture. L'état vit dans un store créé au montage, en
  * mémoire seulement : recharger la page recommence la session.
- *
- * L'étape Bilan vient se brancher ici (issue #16).
+
  */
 export function SessionView({ opening }: SessionViewProps) {
   const [store] = useState(() => createSessionStore(opening, { seed: randomSeed() }));
@@ -38,6 +37,12 @@ export function SessionView({ opening }: SessionViewProps) {
   const startTraining = useStore(store, (s) => s.startTraining);
 
   useEffect(() => startOpponentAutoplay(store, browserTimers), [store]);
+
+  // « Recommencer » ramène à « Comprendre », en haut de page.
+  const restart = () => {
+    dispatch({ type: "restart" });
+    window.scrollTo({ top: 0 });
+  };
 
   return (
     <section className="flex flex-col gap-6" data-phase={state.phase}>
@@ -49,8 +54,7 @@ export function SessionView({ opening }: SessionViewProps) {
       ) : state.phase === "train" ? (
         <TrainStep opening={opening} state={state} dispatch={dispatch} />
       ) : (
-        // Écran de fin : issue #16.
-        <h2 className="text-xl font-semibold">{strings.steps.summary}</h2>
+        <SummaryStep opening={opening} state={state} onRestart={restart} />
       )}
     </section>
   );

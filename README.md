@@ -29,7 +29,7 @@ pnpm dev              # http://localhost:3000
 
 Une page de démo temporaire de l'échiquier est disponible sur `/demo/board` (coups, promotion, flèches, miniature).
 
-Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/test-opening`) ; les étapes Comprendre, Apprendre, S'entraîner et Bilan s'y branchent au fil des issues. La session vit en mémoire : recharger la page la recommence.
+Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/test-opening`), qui enchaîne les étapes Comprendre, Apprendre, S'entraîner puis un écran de bilan (taux de réussite, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture »). La session vit en mémoire : recharger la page la recommence.
 
 Avant le premier `pnpm test:e2e`, installer le navigateur : `pnpm exec playwright install chromium`.
 

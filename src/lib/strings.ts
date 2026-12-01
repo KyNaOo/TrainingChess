@@ -15,6 +15,11 @@ export const strings = {
     description: "Apprendre une ouverture d'échecs en une session, gratuitement et sans compte.",
   },
 
+  /** Page d'accueil provisoire, avant le tableau de bord. */
+  home: {
+    openingsLabel: "Ouvertures",
+  },
+
   /** Camp joué par l'utilisateur dans l'ouverture. */
   sides: {
     white: "Blancs",

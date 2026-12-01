@@ -48,6 +48,11 @@ describe("buildBoardConfig", () => {
     expect(config.movable?.color).toBeUndefined();
   });
 
+  it("animation coupée quand l'utilisateur préfère réduire les mouvements", () => {
+    expect(buildBoardConfig(view()).animation?.enabled).toBe(true);
+    expect(buildBoardConfig(view(), { reducedMotion: true }).animation?.enabled).toBe(false);
+  });
+
   it("mode miniature : lecture seule, sans coordonnées, animation ni dessin", () => {
     const config = buildBoardConfig(view({ viewOnly: true }));
     expect(config).toMatchObject({ viewOnly: true, coordinates: false, blockTouchScroll: false });

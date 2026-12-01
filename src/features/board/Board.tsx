@@ -10,11 +10,16 @@ import type { Key } from "@lichess-org/chessground/types";
 import { useEffect, useRef, useState } from "react";
 import { positionFromFen } from "@/domain/chess/position";
 import type { Arrow, Highlight, Side } from "@/domain/content/schema";
-import { type BoardView, buildBoardConfig, moveToUci, needsPromotionChoice, type PromotionRole } from "./config";
+import { type BoardEnvironment, type BoardView, buildBoardConfig, moveToUci, needsPromotionChoice, type PromotionRole } from "./config";
 import { PromotionPicker } from "./PromotionPicker";
 
 const NO_ARROWS: readonly Arrow[] = [];
 const NO_HIGHLIGHTS: readonly Highlight[] = [];
+
+/** Préférence système lue au moment de configurer l'échiquier (côté client uniquement). */
+function boardEnvironment(): BoardEnvironment {
+  return { reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches };
+}
 
 export interface BoardProps {
   /** Position affichée. Changer la FEN anime le passage d'une position à l'autre. */
@@ -93,7 +98,7 @@ export function Board({
       setMoveCount((count) => count + 1);
     };
 
-    const initial = buildBoardConfig(viewRef.current);
+    const initial = buildBoardConfig(viewRef.current, boardEnvironment());
     const api = Chessground(element, {
       ...initial,
       movable: {
@@ -122,15 +127,18 @@ export function Board({
   useEffect(() => {
     if (pendingPromotion !== null) return;
     apiRef.current?.set(
-      buildBoardConfig({
-        fen,
-        orientation,
-        playerColor: playerColor ?? null,
-        viewOnly,
-        arrows,
-        highlights,
-        lastMove,
-      }),
+      buildBoardConfig(
+        {
+          fen,
+          orientation,
+          playerColor: playerColor ?? null,
+          viewOnly,
+          arrows,
+          highlights,
+          lastMove,
+        },
+        boardEnvironment(),
+      ),
     );
   }, [fen, orientation, playerColor, viewOnly, arrows, highlights, lastMove, pendingPromotion, moveCount]);
 

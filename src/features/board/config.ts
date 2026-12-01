@@ -24,12 +24,19 @@ export interface BoardView {
   lastMove: string | null;
 }
 
+export interface BoardEnvironment {
+  /** `prefers-reduced-motion: reduce` : les pièces se déplacent sans animation. */
+  reducedMotion: boolean;
+}
+
+const DEFAULT_ENVIRONMENT: BoardEnvironment = { reducedMotion: false };
+
 /**
  * Traduit l'état affiché en configuration chessground. Fonction pure : appelée
  * au montage puis à chaque changement de props via `api.set`. Les événements
  * sont branchés à part, une seule fois, par le composant.
  */
-export function buildBoardConfig(view: BoardView): Config {
+export function buildBoardConfig(view: BoardView, environment: BoardEnvironment = DEFAULT_ENVIRONMENT): Config {
   const position = positionFromFen(view.fen);
   if (position === undefined) throw new Error(`FEN invalide pour l'échiquier : ${view.fen}`);
 
@@ -45,7 +52,7 @@ export function buildBoardConfig(view: BoardView): Config {
     coordinates: !view.viewOnly,
     // Sur mobile, glisser une pièce ne doit pas faire défiler la page.
     blockTouchScroll: canMove,
-    animation: { enabled: !view.viewOnly, duration: ANIMATION_DURATION_MS },
+    animation: { enabled: !view.viewOnly && !environment.reducedMotion, duration: ANIMATION_DURATION_MS },
     movable: {
       free: false,
       color: canMove ? position.turn : undefined,

@@ -31,6 +31,10 @@ Une page de démo temporaire de l'échiquier est disponible sur `/demo/board` (c
 
 Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/italian-game`), qui enchaîne les étapes Comprendre, Apprendre, S'entraîner puis un écran de bilan (taux de réussite, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture »). La session vit en mémoire : recharger la page la recommence.
 
+En attendant le tableau de bord, la page d'accueil liste les ouvertures disponibles.
+
+Pour les tests, deux paramètres d'URL rendent une session reproductible : `?seed=42` fixe l'ordre de la file d'entraînement et `?delay=0` supprime l'attente avant les coups adverses. L'échiquier n'anime pas les pièces quand le système demande de réduire les animations (`prefers-reduced-motion`), ce que Playwright active pour tous les tests e2e.
+
 Avant le premier `pnpm test:e2e`, installer le navigateur : `pnpm exec playwright install chromium`.
 
 ## Contenu

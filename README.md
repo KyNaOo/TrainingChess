@@ -29,7 +29,7 @@ pnpm dev              # http://localhost:3000
 
 Une page de démo temporaire de l'échiquier est disponible sur `/demo/board` (coups, promotion, flèches, miniature).
 
-Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/test-opening`), qui enchaîne les étapes Comprendre, Apprendre, S'entraîner puis un écran de bilan (taux de réussite, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture »). La session vit en mémoire : recharger la page la recommence.
+Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/italian-game`), qui enchaîne les étapes Comprendre, Apprendre, S'entraîner puis un écran de bilan (taux de réussite, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture »). La session vit en mémoire : recharger la page la recommence.
 
 Avant le premier `pnpm test:e2e`, installer le navigateur : `pnpm exec playwright install chromium`.
 
@@ -45,7 +45,7 @@ Chaque ouverture vit dans `content/openings/<id>/` : `meta.json` (métadonnées 
 
 Chaque feuille de l'arbre PGN devient une ligne, nommée par un commentaire `{ # Nom — explication }`.
 
-Pour l'instant, `content/openings/test-opening/` est une ouverture minimale qui fait tourner la chaîne de contenu ; elle sera remplacée par la Partie italienne. Les exemples valides et invalides utilisés par les tests sont dans `scripts/__fixtures__/`.
+La première vraie ouverture est la Partie italienne (`content/openings/italian-game/`, en cours de relecture). `content/openings/test-opening/` reste une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e. Les exemples valides et invalides utilisés par les tests sont dans `scripts/__fixtures__/`.
 
 ## Stack
 

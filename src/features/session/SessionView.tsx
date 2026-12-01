@@ -8,6 +8,7 @@ import { StepIndicator } from "./StepIndicator";
 import { SummaryStep } from "./SummaryStep";
 import { LearnStep } from "./LearnStep";
 import { TrainStep } from "./TrainStep";
+import { parseSessionParams } from "./params";
 import { createSessionStore } from "./store";
 import { UnderstandStep } from "./UnderstandStep";
 
@@ -21,6 +22,11 @@ function randomSeed(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] ?? 0;
 }
 
+/** `?seed=` et `?delay=` (tests e2e) ; rien pendant le pré-rendu, où l'URL n'existe pas. */
+function urlParams() {
+  return typeof window === "undefined" ? {} : parseSessionParams(window.location.search);
+}
+
 export interface SessionViewProps {
   opening: Opening;
 }
@@ -31,12 +37,16 @@ export interface SessionViewProps {
 
  */
 export function SessionView({ opening }: SessionViewProps) {
-  const [store] = useState(() => createSessionStore(opening, { seed: randomSeed() }));
+  const [params] = useState(urlParams);
+  const [store] = useState(() => createSessionStore(opening, { seed: params.seed ?? randomSeed() }));
   const state = useStore(store, (s) => s.state);
   const dispatch = useStore(store, (s) => s.dispatch);
   const startTraining = useStore(store, (s) => s.startTraining);
 
-  useEffect(() => startOpponentAutoplay(store, browserTimers), [store]);
+  useEffect(
+    () => startOpponentAutoplay(store, browserTimers, params.opponentDelayMs),
+    [store, params.opponentDelayMs],
+  );
 
   // « Recommencer » ramène à « Comprendre », en haut de page.
   const restart = () => {

@@ -7,9 +7,14 @@ import type { Opening } from "../../../src/domain/content/schema";
 const openings = JSON.parse(
   readFileSync(new URL("../../../src/generated/openings.json", import.meta.url), "utf8"),
 ) as Opening[];
-const opening = openings.find((candidate) => candidate.id === "test-opening");
-if (opening === undefined) throw new Error("Ouverture de test introuvable dans le contenu généré");
-export const OPENING: Opening = opening;
+export function openingById(id: string): Opening {
+  const opening = openings.find((candidate) => candidate.id === id);
+  if (opening === undefined) throw new Error(`Ouverture « ${id} » introuvable dans le contenu généré`);
+  return opening;
+}
+
+/** Ouverture de test : lignes courtes, utilisée par défaut par les helpers. */
+export const OPENING: Opening = openingById("test-opening");
 
 /**
  * Attend deux images : les événements `scroll` en attente sont alors distribués.
@@ -46,34 +51,34 @@ export async function playUci(page: Page, uci: string) {
 /** Titre de l'encadré d'explication (Apprendre) : le dernier coup joué, ou la position de départ. */
 export const explanationTitle = (page: Page) => page.getByTestId("explanation").locator("p").first();
 
-export function labelAt(lineIndex: number, ply: number): string {
-  const move = OPENING.lines[lineIndex]?.moves[ply - 1];
+export function labelAt(lineIndex: number, ply: number, opening: Opening = OPENING): string {
+  const move = opening.lines[lineIndex]?.moves[ply - 1];
   return move === undefined ? "Position de départ" : moveLabel(ply - 1, move.san);
 }
 
-export function lineAt(lineIndex: number) {
-  const line = OPENING.lines[lineIndex];
+export function lineAt(lineIndex: number, opening: Opening = OPENING) {
+  const line = opening.lines[lineIndex];
   if (line === undefined) throw new Error(`Ligne ${lineIndex} introuvable`);
   return line;
 }
 
 /** Apprendre : joue toute la ligne en attendant chaque coup adverse automatique. */
-export async function solveLearnLine(page: Page, lineIndex: number) {
-  for (const [ply, move] of lineAt(lineIndex).moves.entries()) {
-    if (move.side !== OPENING.side) continue;
-    await expect(explanationTitle(page)).toHaveText(labelAt(lineIndex, ply));
+export async function solveLearnLine(page: Page, lineIndex: number, opening: Opening = OPENING) {
+  for (const [ply, move] of lineAt(lineIndex, opening).moves.entries()) {
+    if (move.side !== opening.side) continue;
+    await expect(explanationTitle(page)).toHaveText(labelAt(lineIndex, ply, opening));
     await playUci(page, move.uci);
   }
   await expect(page.getByText("Ligne terminée.")).toBeVisible();
 }
 
-/** Ouvre la session et termine l'étape Apprendre. */
-export async function finishLearnStep(page: Page) {
-  await page.goto("/openings/test-opening/");
+/** Ouvre la session (sauf `navigate: false`, page déjà ouverte) et termine l'étape Apprendre. */
+export async function finishLearnStep(page: Page, { opening = OPENING, navigate = true } = {}) {
+  if (navigate) await page.goto(`/openings/${opening.id}/`);
   await page.getByRole("button", { name: "Commencer à apprendre les lignes" }).click();
-  for (const index of OPENING.lines.keys()) {
-    await solveLearnLine(page, index);
-    if (index < OPENING.lines.length - 1) await page.getByRole("button", { name: "Ligne suivante" }).click();
+  for (const index of opening.lines.keys()) {
+    await solveLearnLine(page, index, opening);
+    if (index < opening.lines.length - 1) await page.getByRole("button", { name: "Ligne suivante" }).click();
   }
   await page.getByRole("button", { name: "Passer à l'entraînement" }).click();
 }
@@ -86,8 +91,8 @@ export const remaining = (page: Page) => page.getByTestId("queue-remaining");
 /** Flèches et cases surlignées dessinées par chessground. */
 export const shapes = (page: Page) => page.locator(".cg-shapes line, .cg-shapes circle");
 
-/** Ligne en cours : l'ordre de la file est mélangé par une graine aléatoire. */
-async function currentLineIndex(page: Page): Promise<number> {
+/** Ligne en cours : l'ordre de la file est mélangé par la graine de la session. */
+export async function currentLineIndex(page: Page): Promise<number> {
   return Number(await trainStep(page).getAttribute("data-line-index"));
 }
 
@@ -104,11 +109,11 @@ async function missFirstMove(page: Page) {
 }
 
 /** S'entraîner : joue la ligne en cours jusqu'au bout, éventuellement en ratant le premier coup. */
-export async function playTrainLine(page: Page, { miss = false } = {}): Promise<number> {
+export async function playTrainLine(page: Page, { miss = false, opening = OPENING } = {}): Promise<number> {
   const lineIndex = await currentLineIndex(page);
   if (miss) await missFirstMove(page);
-  for (const [ply, move] of lineAt(lineIndex).moves.entries()) {
-    if (move.side !== OPENING.side) continue;
+  for (const [ply, move] of lineAt(lineIndex, opening).moves.entries()) {
+    if (move.side !== opening.side) continue;
     await expect(trainStep(page)).toHaveAttribute("data-ply", String(ply));
     await playUci(page, move.uci);
   }
@@ -130,6 +135,6 @@ export async function finishTraining(page: Page, { miss = false } = {}): Promise
 }
 
 /** Nombre de coups du joueur dans une ligne. */
-export function playerMoveCount(lineIndex: number): number {
-  return lineAt(lineIndex).moves.filter((move) => move.side === OPENING.side).length;
+export function playerMoveCount(lineIndex: number, opening: Opening = OPENING): number {
+  return lineAt(lineIndex, opening).moves.filter((move) => move.side === opening.side).length;
 }

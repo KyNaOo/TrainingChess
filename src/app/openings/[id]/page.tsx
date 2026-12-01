@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ReviewBadge } from "@/features/review/ReviewBadge";
 import { SessionView } from "@/features/session/SessionView";
 import { getOpening, getOpenings } from "@/lib/openings";
 import { strings } from "@/lib/strings";
@@ -28,6 +29,7 @@ export default async function OpeningPage({ params }: PageProps<"/openings/[id]"
           {strings.session.backToOpenings}
         </Link>
         <h1 className="text-2xl font-semibold tracking-tight">{opening.name}</h1>
+        <ReviewBadge reviewed={opening.reviewed} />
         <p className="text-foreground/80">
           {strings.session.playing} {strings.sides[opening.side]}
         </p>

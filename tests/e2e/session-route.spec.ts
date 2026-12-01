@@ -12,6 +12,14 @@ test("la page d'une ouverture affiche son nom et le camp joué", async ({ page }
   await expect(page).toHaveTitle(/Ouverture de test/);
 });
 
+test("une ouverture non relue affiche le badge « Contenu en cours de relecture »", async ({ page }) => {
+  const badge = page.locator("header").getByText("Contenu en cours de relecture");
+  await expect(badge).toBeVisible();
+  await expect(badge).toHaveAttribute("title", /pas encore été vérifiées par un joueur confirmé/);
+  // L'explication est aussi lue par les lecteurs d'écran, sans s'afficher.
+  await expect(badge.locator(".sr-only")).toHaveText(/pas encore été vérifiées/);
+});
+
 test("Comprendre : présentation, position caractéristique et indicateur d'étape", async ({ page }) => {
   const steps = page.getByRole("navigation", { name: "Étapes de la session" });
   await expect(steps.getByRole("listitem")).toHaveText(["1Comprendre", "2Apprendre", "3S'entraîner"]);

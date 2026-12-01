@@ -120,8 +120,12 @@ export const strings = {
     miniatureAriaLabel: "Échiquier miniature : Partie italienne",
   },
 
+  /** Badge affiché sur un contenu pas encore relu par un joueur compétent (`reviewed: false`). */
   review: {
     pendingBadge: "Contenu en cours de relecture",
+    /** Sépare le libellé de l'explication pour les lecteurs d'écran. */
+    separator: ".",
+    pendingDescription: "Les lignes et les explications n'ont pas encore été vérifiées par un joueur confirmé.",
   },
 
   /** Écran de fin. */

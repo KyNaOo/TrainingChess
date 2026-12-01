@@ -1,0 +1,22 @@
+{
+  "id": "italian-game",
+  "name": "Partie italienne",
+  "eco": ["C50", "C53", "C55"],
+  "side": "white",
+  "level": "beginner",
+  "popularity": 1,
+  "keyPosition": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+  "summary": "L'une des plus anciennes ouvertures, redevenue à la mode au plus haut niveau. Les Blancs développent leurs pièces vers le centre, pointent le fou sur f7 et construisent leur jeu sans se presser, avec les petits pas de pions c3 et d3.",
+  "keyIdeas": [
+    "Le fou c4 vise f7, la case que seul le roi noir défend au début de la partie.",
+    "Les pions c3 et d3 bâtissent un centre solide : e4 est protégé, et la poussée d4 reste en réserve pour le bon moment.",
+    "Le cavalier b1 fait le tour par d2 et f1 pour rejoindre g3, d'où il surveille f5 et h5.",
+    "Le petit coup h3 empêche le clouage ...Bg4 et le saut ...Ng4, avant de manœuvrer tranquillement."
+  ],
+  "pawnStructures": "La chaîne c3-d3-e4 fait face au pion noir e5, souvent soutenu par ...d6. Le centre reste fermé un long moment : la partie se joue sur la manœuvre des pièces, jusqu'à ce que les Blancs préparent d4 ou que les Noirs tentent ...d5. Les Blancs peuvent aussi gagner de l'espace à l'aile dame avec a4 ou b4.",
+  "typicalPlans": {
+    "white": "Roquer, jouer Te1 et h3, envoyer le cavalier b1 en g3 par d2 et f1, puis préparer la poussée d4 pour ouvrir le centre au moment où les pièces sont prêtes.",
+    "black": "Développer de façon symétrique, garder le fou actif sur la diagonale a7-g1 (ou sur e7), chasser le fou c4 avec ...a6 et ...b5 ou ...Na5, puis chercher la poussée libératrice ...d5."
+  },
+  "reviewed": false
+}

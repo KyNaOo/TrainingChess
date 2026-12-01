@@ -4,6 +4,8 @@
 
 Site web gratuit et open source pour **apprendre une ouverture d'échecs en une session**. Pas de compte, pas de connexion : on choisit une ouverture, on comprend ses idées, on apprend ses lignes coup par coup, puis on s'entraîne jusqu'à les maîtriser.
 
+**Site en ligne : https://kynaoo.github.io/TrainingChess/**
+
 > 🚧 Projet en cours de construction : voir les [issues](https://github.com/KyNaOo/TrainingChess/issues) et les milestones pour la feuille de route.
 
 ## Installation locale
@@ -50,6 +52,15 @@ Chaque ouverture vit dans `content/openings/<id>/` : `meta.json` (métadonnées 
 Chaque feuille de l'arbre PGN devient une ligne, nommée par un commentaire `{ # Nom — explication }`.
 
 La première vraie ouverture est la Partie italienne (`content/openings/italian-game/`, en cours de relecture). `content/openings/test-opening/` reste une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e. Les exemples valides et invalides utilisés par les tests sont dans `scripts/__fixtures__/`.
+
+## Déploiement
+
+Le site est hébergé sur **GitHub Pages** (offre gratuite). Pages a été préféré à Vercel parce que le site est 100 % statique : il n'a pas besoin des fonctions serveur de Vercel, et tout reste dans le dépôt, sans compte externe ni token à gérer.
+
+- Le job `deploy` de `.github/workflows/ci.yml` publie `out/` à chaque push sur `main`, une fois les jobs `checks` et `e2e` verts.
+- Pages sert le site dans un sous-dossier (`/TrainingChess/`) : le build de déploiement reçoit ce préfixe par la variable `NEXT_BASE_PATH`, reprise comme `basePath` dans `next.config.ts`. En local et pour les tests e2e, la variable est absente et le site est servi à la racine.
+- Pour tester localement un build préfixé : `NEXT_BASE_PATH=/TrainingChess pnpm build`.
+- Prérequis, une seule fois : dans *Settings → Pages* du dépôt, choisir la source **GitHub Actions**.
 
 ## Stack
 

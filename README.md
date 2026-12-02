@@ -64,7 +64,7 @@ La première vraie ouverture est la Partie italienne (`content/openings/italian-
 
 Le site est hébergé sur **GitHub Pages** (offre gratuite). Pages a été préféré à Vercel parce que le site est 100 % statique : il n'a pas besoin des fonctions serveur de Vercel, et tout reste dans le dépôt, sans compte externe ni token à gérer.
 
-- Le job `deploy` de `.github/workflows/ci.yml` publie `out/` à chaque push sur `main`, une fois les jobs `checks` et `e2e` verts.
+- Les jobs `pages-build` (export statique + téléversement) puis `deploy` (publication) de `.github/workflows/ci.yml` publient `out/` à chaque push sur `main`, une fois les jobs `checks` et `e2e` verts.
 - Pages sert le site dans un sous-dossier (`/TrainingChess/`) : le build de déploiement reçoit ce préfixe par la variable `NEXT_BASE_PATH`, reprise comme `basePath` dans `next.config.ts`. En local et pour les tests e2e, la variable est absente et le site est servi à la racine.
 - Pour tester localement un build préfixé : `NEXT_BASE_PATH=/TrainingChess pnpm build`.
 - Prérequis, une seule fois : dans *Settings → Pages* du dépôt, choisir la source **GitHub Actions**.

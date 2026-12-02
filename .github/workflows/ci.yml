@@ -99,22 +99,19 @@ jobs:
           retention-days: 7
 
   # Publie l'export statique sur GitHub Pages, uniquement depuis main et
-  # seulement si toutes les vérifications sont vertes.
-  deploy:
-    name: Deploy (GitHub Pages)
+  # seulement si toutes les vérifications sont vertes. Deux jobs, comme le
+  # modèle officiel : l'artefact téléversé dans un job n'est pas toujours
+  # visible tout de suite par l'API ; `deploy-pages` le cherche donc dans un
+  # job suivant, une fois le téléversement terminé.
+  pages-build:
+    name: Build (GitHub Pages)
     needs: [checks, e2e]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    concurrency:
-      group: pages
-      cancel-in-progress: false
+      # Lecture de la configuration Pages par `configure-pages`.
+      pages: read
     steps:
       - uses: actions/checkout@v7
 
@@ -141,6 +138,21 @@ jobs:
         with:
           path: out
 
+  deploy:
+    name: Deploy (GitHub Pages)
+    needs: pages-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5

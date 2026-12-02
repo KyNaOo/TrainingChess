@@ -70,7 +70,7 @@ export const moveSchema = z.strictObject({
   fen: fenSchema,
   /** Camp qui joue ce coup. */
   side: sideSchema,
-  /** Explication affichée dans l'étape « Apprendre », sans les annotations `[%…]`. */
+  /** Explication du coup affichée dans le panneau (Tuto et entraînement), sans les annotations `[%…]`. */
   comment: nonEmptyText.nullable(),
   arrows: z.array(arrowSchema),
   highlights: z.array(highlightSchema),

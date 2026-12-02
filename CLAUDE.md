@@ -1,16 +1,16 @@
 # CLAUDE.md — Opening Trainer
 
-Site web gratuit et open source pour **apprendre une ouverture d'échecs en une session**. Pas de compte, pas de connexion : on arrive, on choisit une ouverture populaire dans un tableau de bord, et on enchaîne la théorie puis la pratique sur l'échiquier.
+Site web gratuit et open source pour **apprendre une ouverture d'échecs en une session**. Pas de compte, pas de connexion : on arrive, on choisit une ouverture populaire dans un tableau de bord, et on joue tout de suite sur l'échiquier.
 
 Projet portfolio : la qualité du code, des tests et de la documentation compte autant que les fonctionnalités.
 
 ## Parcours utilisateur (le produit entier)
 
 1. **Tableau de bord** (`/`) : grille des ouvertures populaires. Chaque carte affiche le nom, le camp joué (Blancs/Noirs), le niveau, le nombre de lignes et un mini-échiquier de la position caractéristique. Filtres par camp et niveau, recherche par nom.
-2. **Clic sur une ouverture** (`/openings/[id]`) → la session démarre directement, en trois étapes :
-   - **Comprendre** : présentation courte de l'ouverture (idées clés, structures de pions, plans typiques).
-   - **Apprendre** : parcours guidé de chaque ligne, coup par coup. L'utilisateur joue lui-même ses coups sur l'échiquier ; chaque coup est accompagné de son explication, de flèches et de cases surlignées.
-   - **S'entraîner** : l'échiquier joue les coups adverses, l'utilisateur doit retrouver les siens sans aide. Les lignes ratées reviennent en fin de file jusqu'à être réussies.
+2. **Clic sur une ouverture** (`/openings/[id]`) → **un seul écran** : grand échiquier jouable tout de suite, panneau étroit à droite (en dessous sur mobile), boutons ◀◀ ◀ ▶ ▶▶ et bouton **Tuto**.
+   - **Panneau** : résumé de l'ouverture en 2–3 lignes (repliable), ligne en cours, consigne courte, retour « Bon coup » / « Pas tout à fait », explication du coup en une phrase.
+   - **Entraînement** (par défaut) : l'échiquier joue les coups adverses, l'utilisateur doit retrouver les siens. Les lignes ratées reviennent en fin de file jusqu'à être réussies. ◀ ▶ permettent de revoir les coups déjà joués de la ligne.
+   - **Tuto** (activable à tout moment) : l'échiquier montre le coup à jouer (flèche verte) avec une brève explication de pourquoi ; quand l'adversaire a plusieurs réponses prévues, une flèche par réponse et l'utilisateur choisit la variante à explorer ; ◀ revient en arrière pour essayer une autre branche.
 3. **Écran de fin** : taux de réussite, lignes les plus ratées, boutons « Recommencer » et « Choisir une autre ouverture ».
 
 Rien d'autre. Toute fonctionnalité qui sort de ce parcours doit être refusée ou placée dans la section « Bonus ».
@@ -61,8 +61,8 @@ Avant de considérer une tâche terminée : `pnpm lint && pnpm typecheck && pnpm
 content/
   openings/
     italian-game/
-      meta.json         # métadonnées + présentation (étape « Comprendre »)
-      lines.pgn         # lignes annotées (étapes « Apprendre » et « S'entraîner »)
+      meta.json         # métadonnées + résumé de l'ouverture (panneau)
+      lines.pgn         # lignes annotées (Tuto et entraînement)
     caro-kann/
     ...
 scripts/
@@ -78,7 +78,7 @@ src/
   features/
     board/              # wrapper chessground (interactif + mode miniature)
     dashboard/
-    session/            # étapes Comprendre / Apprendre / S'entraîner / Fin
+    session/            # écran unique (échiquier, panneau, Tuto) + écran de fin
   lib/
   generated/            # sortie de content:build (ignorée par git)
 tests/
@@ -112,7 +112,7 @@ Règle de dépendance : `app` → `features` → `domain`. `domain` ne dépend d
 
 Une seule partie PGN par ouverture, avec la ligne principale et les variantes, au format des études Lichess (on peut rédiger dans une étude Lichess puis exporter le PGN) :
 
-- commentaire `{ … }` après un coup = explication affichée dans l'étape « Apprendre » ;
+- commentaire `{ … }` après un coup = explication affichée dans le panneau (Tuto et entraînement) ;
 - `[%cal Ge2e4,Rd8d1]` = flèches (G vert, R rouge, Y jaune, B bleu) ;
 - `[%csl Gd5]` = cases surlignées ;
 - un tag `[LineName "Giuoco Pianissimo"]` n'existe pas en PGN : nommer une ligne via un commentaire qui commence par `#` sur son premier coup, ex. `{ # Giuoco Pianissimo — Les Blancs jouent d3 et un jeu lent. }`.
@@ -137,18 +137,19 @@ Une seule partie PGN par ouverture, avec la ligne principale et les variantes, a
 
 ## Logique de session (`domain/session/`)
 
-Une machine à états pure, testable sans React :
+Une machine à états pure, testable sans React (`trainer.ts`), sur l'**arbre des coups** reconstruit à partir des lignes (`tree.ts` : débuts de lignes identiques fusionnés, transpositions non fusionnées) :
 
 ```
-intro → learn(lineIndex, ply) → train(queue, current, attempts) → summary
+play(training, review, tutorial) → summary
 ```
 
-- **Apprendre** : on parcourt les lignes dans l'ordre. Les coups adverses sont joués automatiquement après un court délai. Pour les coups du joueur, l'échiquier attend le coup ; un mauvais coup affiche la flèche du bon coup sans pénalité.
-- **S'entraîner** :
+- **Entraînement** :
   - file initiale = toutes les lignes, ordre mélangé (graine injectable pour les tests) ;
-  - la ligne est rejouée depuis la position initiale ; le joueur doit trouver chacun de ses coups ;
+  - la ligne est rejouée depuis la position initiale ; les coups adverses sont joués automatiquement après un court délai ; le joueur doit trouver chacun de ses coups ;
   - 1re erreur sur un coup → message « Pas tout à fait », nouvel essai ; 2e erreur → la flèche montre le bon coup, il faut le jouer, et la ligne est marquée ratée et remise **en fin de file** ;
+  - ◀ ▶ ◀◀ ▶▶ : revue des coups déjà joués de la ligne, échiquier non jouable, sans effet sur le score ;
   - la session se termine quand chaque ligne a été réussie une fois sans erreur.
+- **Tuto** : s'ouvre sur la position en cours. Coup du joueur montré, mauvais coup → rappel du bon sans pénalité ; réponse adverse unique jouée automatiquement ; plusieurs réponses → l'utilisateur en joue une pour choisir la variante. ◀ / ◀◀ remontent l'arbre, ▶ / ▶▶ avancent tant qu'un seul coup est possible. Quitter le Tuto en pleine ligne fait **recommencer** cette ligne (son éventuel échec est conservé) : on ne peut pas lire la solution puis la jouer « du premier coup ».
 - **Score** : coups trouvés du premier coup / coups demandés, plus la liste des lignes ratées au moins une fois.
 - Le temps et l'aléatoire sont injectés en paramètres : aucun `Date.now()` ni `Math.random()` caché dans `domain/`.
 
@@ -157,7 +158,7 @@ intro → learn(lineIndex, ply) → train(queue, current, attempts) → summary
 - Orientation automatique selon le camp de l'ouverture.
 - Seuls les coups légaux sont proposés (`chessgroundDests` de chessops).
 - Gérer la **promotion** proprement même si elle est rare en ouverture.
-- Navigation clavier dans l'étape Apprendre : ← / → pour reculer et avancer.
+- Navigation clavier : ← / → pour reculer et avancer (Tuto et revue des coups).
 - Mode miniature non interactif (`viewOnly`) pour les cartes du tableau de bord.
 - Fonctionne au toucher sur mobile.
 
@@ -174,17 +175,18 @@ intro → learn(lineIndex, ply) → train(queue, current, attempts) → summary
 **Unitaires (Vitest)**, obligatoires pour `domain/` et `scripts/` :
 - extraction des lignes d'un PGN avec variantes ;
 - rejet d'un PGN avec coup illégal ou avec deux coups du joueur sur un même nœud ;
-- machine à états de session : bon coup, une erreur, deux erreurs → ligne remise en file, fin de session ;
+- arbre des coups : fusion des débuts communs, variantes, transpositions ;
+- machine à états de session : bon coup, une erreur, deux erreurs → ligne remise en file, revue ◀ ▶, Tuto (choix de variante, retour arrière, sortie en pleine ligne), fin de session ;
 - calcul du score ;
 - un test qui charge **tout le contenu réel** et vérifie qu'il est valide.
 
-**E2E (Playwright)**, au minimum : tableau de bord → clic sur une ouverture → finir l'étape Apprendre → réussir une ligne et en rater une à l'entraînement → écran de fin.
+**E2E (Playwright)**, au minimum : tableau de bord → clic sur une ouverture → Tuto sur une variante → réussir une ligne et en rater une à l'entraînement → écran de fin.
 
 ## Roadmap
 
 **Phase 1 — Fondations** : setup, CI GitHub Actions (lint, typecheck, tests, content:build), wrapper chessground, script `content:build` avec une ouverture de test.
 
-**Phase 2 — Session complète sur 1 ouverture** : Partie italienne (Blancs), les 4 étapes de bout en bout, tests e2e, déploiement.
+**Phase 2 — Session complète sur 1 ouverture** : Partie italienne (Blancs), écran unique (entraînement + Tuto) et écran de fin de bout en bout, tests e2e, déploiement.
 
 **Phase 3 — Tableau de bord + contenu** : grille, filtres, recherche. Ajouter Défense Caro-Kann (Noirs) et Gambit Dame (Blancs).
 

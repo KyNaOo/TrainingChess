@@ -100,10 +100,7 @@ Règle de dépendance : `app` → `features` → `domain`. `domain` ne dépend d
   "level": "beginner",
   "popularity": 1,
   "keyPosition": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
-  "summary": "Deux à trois phrases d'accroche.",
-  "keyIdeas": ["Idée 1", "Idée 2", "Idée 3"],
-  "pawnStructures": "Paragraphe court.",
-  "typicalPlans": { "white": "…", "black": "…" },
+  "summary": "Une ou deux phrases d'accroche (200 caractères au plus).",
   "reviewed": false
 }
 ```
@@ -123,7 +120,8 @@ Une seule partie PGN par ouverture, avec la ligne principale et les variantes, a
 - Aux nœuds où c'est au camp de l'utilisateur de jouer, **un seul coup** est autorisé (sinon l'entraînement est ambigu). Le script de build échoue sinon. Les nœuds adverses peuvent avoir plusieurs réponses.
 - Lignes de **6 à 14 coups** du joueur, **3 à 8 lignes** par ouverture.
 - Uniquement de la **théorie établie et courante**. Pas de nouveautés exotiques, pas de lignes douteuses présentées comme bonnes. Si un coup adverse est une erreur (piège), le dire explicitement dans le commentaire.
-- Commentaires **originaux**, en français, 1 à 3 phrases, orientés « pourquoi » (idée, plan, menace) plutôt que « quoi ».
+- Commentaires **originaux**, en français, **une phrase courte** (100 caractères au plus, vérifié au build), orientés « pourquoi » (idée, plan, menace) plutôt que « quoi ».
+- Pas de commentaire sur les coups évidents (roque, repli forcé) ni sur les coups adverses, sauf pour nommer une variante (`{ # Nom }`) ou signaler un piège : le panneau à côté de l'échiquier est étroit, l'utilisateur doit jouer plus que lire.
 - Ne jamais copier de commentaires issus de livres, cours payants ou sites tiers.
 - `reviewed` passe à `true` uniquement après relecture humaine par un joueur compétent. Le contenu rédigé par une IA doit rester `reviewed: false` et afficher un badge discret « Contenu en cours de relecture ».
 

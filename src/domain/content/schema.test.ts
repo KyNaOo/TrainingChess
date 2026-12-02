@@ -18,9 +18,6 @@ const validMeta: OpeningMeta = {
   popularity: 1,
   keyPosition: "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
   summary: "Une ouverture classique qui vise le centre et la case f7.",
-  keyIdeas: ["Développer vite", "Viser f7", "Préparer c3 et d4"],
-  pawnStructures: "Centre ouvert ou fermé selon la poussée d4.",
-  typicalPlans: { white: "Préparer d4 avec c3.", black: "Contester le centre avec ...d5." },
   reviewed: false,
 };
 
@@ -78,16 +75,19 @@ describe("openingMetaSchema", () => {
     ["popularity", 0],
     ["popularity", 1.5],
     ["name", "   "],
-    ["keyIdeas", []],
+    ["summary", "x".repeat(201)],
     ["reviewed", "false"],
   ])("rejette %s = %j", (field, value) => {
     const paths = errorPaths(openingMetaSchema.safeParse({ ...validMeta, [field]: value }));
     expect(paths.some((path) => path === field || path.startsWith(`${field}.`))).toBe(true);
   });
 
-  it("rejette un camp manquant dans typicalPlans", () => {
-    const result = openingMetaSchema.safeParse({ ...validMeta, typicalPlans: { white: "…" } });
-    expect(errorPaths(result)).toEqual(["typicalPlans.black"]);
+  it("accepte un résumé de 200 caractères", () => {
+    expect(openingMetaSchema.safeParse({ ...validMeta, summary: "x".repeat(200) }).success).toBe(true);
+  });
+
+  it("rejette les anciens champs de présentation, retirés avec l'écran unique", () => {
+    expect(openingMetaSchema.safeParse({ ...validMeta, keyIdeas: ["Idée."] }).success).toBe(false);
   });
 
   it("rejette un champ inconnu (faute de frappe)", () => {
@@ -100,6 +100,11 @@ describe("schéma du JSON généré", () => {
   it("accepte un coup complet, avec ou sans commentaire", () => {
     expect(moveSchema.safeParse(validMove).success).toBe(true);
     expect(moveSchema.safeParse({ ...validMove, comment: null, arrows: [], highlights: [] }).success).toBe(true);
+  });
+
+  it("rejette une explication de coup de plus de 100 caractères", () => {
+    expect(moveSchema.safeParse({ ...validMove, comment: "x".repeat(100) }).success).toBe(true);
+    expect(moveSchema.safeParse({ ...validMove, comment: "x".repeat(101) }).success).toBe(false);
   });
 
   it.each([

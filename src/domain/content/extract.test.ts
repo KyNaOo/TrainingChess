@@ -16,9 +16,6 @@ function meta(overrides: Record<string, unknown> = {}) {
     popularity: 1,
     keyPosition: AFTER_BC4,
     summary: "Résumé.",
-    keyIdeas: ["Idée."],
-    pawnStructures: "Structure.",
-    typicalPlans: { white: "Plan blanc.", black: "Plan noir." },
     reviewed: false,
     ...overrides,
   };

@@ -19,9 +19,6 @@ function meta(id: string, popularity: number) {
     popularity,
     keyPosition: "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
     summary: "Résumé.",
-    keyIdeas: ["Idée."],
-    pawnStructures: "Structure.",
-    typicalPlans: { white: "Plan blanc.", black: "Plan noir." },
     reviewed: false,
   };
 }

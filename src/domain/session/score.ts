@@ -1,4 +1,4 @@
-import type { TrainAttempt } from "./machine";
+import type { TrainAttempt } from "./trainer";
 
 /** Ligne ratée au moins une fois pendant l'entraînement. */
 export interface FailedLine {

@@ -1,8 +1,14 @@
 import { INITIAL_FEN } from "chessops/fen";
 import type { Line, Move, Opening } from "../content/schema";
 import { dequeue, requeue } from "./queue";
+import type { TrainAttempt, TrainFeedback, TrainRun } from "./trainer";
+
+export type { TrainAttempt, TrainFeedback, TrainRun } from "./trainer";
 
 /**
+ * @deprecated Ancien parcours en étapes, remplacé par `./trainer` (écran
+ * unique + Tuto). Supprimé avec les composants d'étapes dans #58.
+ *
  * Machine à états de la session : `intro → learn → train → summary`.
  *
  * Le réducteur `transition` est pur : il ne lit ni l'horloge ni l'aléatoire.
@@ -26,39 +32,6 @@ export type LearnFeedback =
   | { kind: "correct" }
   /** Mauvais coup : on montre le bon (`expected`, en UCI), sans pénalité. */
   | { kind: "hint"; expected: string };
-
-/** Retour affiché après un coup de l'utilisateur dans l'étape « S'entraîner ». */
-export type TrainFeedback =
-  | { kind: "none" }
-  | { kind: "correct" }
-  /** 1re erreur sur ce coup : « Pas tout à fait », nouvel essai. */
-  | { kind: "retry" }
-  /** 2e erreur : le bon coup est montré et doit être joué ; la ligne est ratée. */
-  | { kind: "reveal"; expected: string };
-
-/** Une ligne jouée jusqu'au bout pendant l'entraînement. */
-export interface TrainAttempt {
-  lineIndex: number;
-  /** Coups du joueur demandés dans cette ligne. */
-  movesRequested: number;
-  /** Coups du joueur trouvés sans aucune erreur. */
-  movesFoundFirstTry: number;
-  /** Vrai si au moins un coup a nécessité deux erreurs. */
-  failed: boolean;
-}
-
-/** Ligne en cours d'entraînement. */
-export interface TrainRun {
-  lineIndex: number;
-  /** Nombre de coups déjà joués dans la ligne (0 = position initiale). */
-  ply: number;
-  /** Erreurs sur le coup attendu : 0, 1 ou 2 (2 = bon coup montré). */
-  mistakes: 0 | 1 | 2;
-  movesRequested: number;
-  movesFoundFirstTry: number;
-  failed: boolean;
-  feedback: TrainFeedback;
-}
 
 export type SessionState =
   | { phase: "intro" }

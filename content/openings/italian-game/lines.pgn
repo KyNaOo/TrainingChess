@@ -2,59 +2,59 @@
 [Site "https://github.com/KyNaOo/TrainingChess"]
 [Result "*"]
 
-1. e4 { # Giuoco Pianissimo, 6...a6 — Le pion occupe le centre et ouvre la route à la dame et au fou f1. [%csl Ge4] }
+1. e4 { # Giuoco Pianissimo, 6...a6 — Prend le centre et ouvre la route au fou f1. [%csl Ge4] }
 1... e5
-2. Nf3 { Le cavalier se développe en attaquant tout de suite le pion e5. [%cal Gf3e5] }
+2. Nf3 { Développe le cavalier en attaquant e5. [%cal Gf3e5] }
 2... Nc6
-3. Bc4 { Le fou se place sur la diagonale qui mène à f7, le point faible du camp noir tant que le roi n'a pas roqué. [%cal Gc4f7] [%csl Rf7] }
+3. Bc4 { Le fou vise f7, le point faible des Noirs. [%cal Gc4f7] [%csl Rf7] }
 3... Bc5
-( 3... Nf6 { # Deux cavaliers, 4.d3 Be7 — Les Noirs contre-attaquent aussitôt le pion e4. [%cal Rf6e4] }
-  4. d3 { Les Blancs protègent e4 sans complication : pas de sacrifice, un jeu de développement calme comme dans le Pianissimo. [%csl Ge4] }
+( 3... Nf6 { # Deux cavaliers, 4.d3 Be7 }
+  4. d3 { Protège e4 calmement, sans chercher de complications. [%csl Ge4] }
   4... Be7
-  5. O-O { Le roi se met à l'abri avant toute action au centre. }
+  5. O-O
   5... O-O
-  6. Re1 { La tour renforce e4 et libère f1, la case de passage du cavalier b1. [%cal Ge1e4] }
+  6. Re1 { Renforce e4 et libère f1 pour le cavalier b1. [%cal Ge1e4] }
   6... d6
-  7. c3 { Ce pion prépare d4 et ouvre au fou une retraite par b3 ou c2. [%cal Gc3d4] }
-  7... Na5 { Les Noirs veulent échanger le fou c4, la pièce la plus active des Blancs. [%cal Ra5c4] }
-  8. Bb5 { Le fou évite l'échange : s'il est chassé par ...a6 et ...b5, il se repliera en c2 en passant par a4. [%cal Gb5a4,Ga4c2] }
+  7. c3 { Prépare d4 et offre au fou une retraite en c2. [%cal Gc3d4] }
+  7... Na5
+  8. Bb5 { Évite l'échange : le fou rejoindra c2 en passant par a4. [%cal Gb5a4,Ga4c2] }
   8... a6
-  9. Ba4 { Le fou recule en restant sur une diagonale utile, celle qui mènera à c2. }
+  9. Ba4
   9... b5
-  10. Bc2 { À l'abri en c2, le fou ne peut plus être échangé ; il retrouvera la diagonale de h7 dès que le pion d3 avancera en d4. [%cal Gd3d4] }
+  10. Bc2 { À l'abri en c2, le fou ne peut plus être échangé. }
   10... c5
-  11. Nbd2 { Le cavalier entame le trajet d2-f1-g3, le même que dans la Partie espagnole fermée. [%cal Gd2f1,Gf1g3] } )
-( 3... Be7 { # Défense hongroise, 3...Be7 — Une défense prudente : le fou ne s'expose pas et prépare un roque rapide. }
-  4. d3 { Les Blancs gardent le même schéma tranquille qu'ailleurs, ce qui limite ce qu'il faut retenir. [%csl Ge4] }
+  11. Nbd2 { Le cavalier part vers f1, puis g3. [%cal Gd2f1,Gf1g3] } )
+( 3... Be7 { # Défense hongroise, 3...Be7 }
+  4. d3 { Le même schéma tranquille que dans les autres lignes. [%csl Ge4] }
   4... Nf6
-  5. O-O { Le roi se met à l'abri, la tour f1 pourra rejoindre e1. }
+  5. O-O
   5... O-O
-  6. Re1 { La tour protège e4 et libère f1 pour le cavalier b1. [%cal Ge1e4] }
+  6. Re1 { Renforce e4 et libère f1 pour le cavalier b1. [%cal Ge1e4] }
   6... d6
-  7. c3 { Par interversion, on retrouve exactement la position de la ligne des Deux cavaliers avec 4...Be7. [%cal Gc3d4] } )
-4. c3 { Prépare d4, qui chasserait le fou c5 et donnerait aux Blancs le centre. [%cal Gd2d4] [%csl Gd4] }
-4... Nf6 { Les Noirs attaquent e4 en développant une pièce. [%cal Rf6e4] }
-5. d3 { Le Pianissimo : e4 est protégé pour de bon et les Blancs choisissent un jeu lent, riche en manœuvres. [%csl Ge4] }
+  7. c3 { On retrouve la position de la ligne des Deux cavaliers. [%cal Gc3d4] } )
+4. c3 { Prépare d4, qui chasserait le fou c5. [%cal Gd2d4] [%csl Gd4] }
+4... Nf6
+5. d3 { Protège e4 : les Blancs choisissent un jeu lent, de manœuvres. [%csl Ge4] }
 5... d6
-6. O-O { Le roi est en sécurité, le centre fermé laisse le temps de manœuvrer. }
+6. O-O
 6... a6
-( 6... O-O { # Giuoco Pianissimo, 6...O-O — Les Noirs roquent d'abord et gardent ...a6 en réserve. }
-  7. Bb3 { Le fou recule de lui-même : ...a6 et ...b5 ou ...Na5 ne pourront plus le chasser avec gain de temps. [%cal Gb3f7] }
+( 6... O-O { # Giuoco Pianissimo, 6...O-O }
+  7. Bb3 { Le fou recule d'avance : ...a6-b5 ou ...Na5 ne gagneront pas de temps. [%cal Gb3f7] }
   7... a6
-  8. Nbd2 { Le cavalier prend la route d2-f1-g3 et protège e4 au passage. [%cal Gd2f1] }
-  8... Ba7 { Le fou recule à son tour pour éviter d'être chassé par b4 ou d4. }
-  9. h3 { Empêche ...Bg4 et ...Ng4 : les pièces blanches pourront manœuvrer sans être gênées. [%csl Gg4] }
+  8. Nbd2 { Le cavalier part vers f1, puis g3. [%cal Gd2f1] }
+  8... Ba7
+  9. h3 { Empêche ...Bg4 et ...Ng4. [%csl Gg4] }
   9... h6
-  10. Re1 { La tour soutient e4 et libère f1 pour le cavalier. [%cal Ge1e4] }
+  10. Re1 { Renforce e4 et libère f1 pour le cavalier. [%cal Ge1e4] }
   10... Re8
-  11. Nf1 { Le cavalier poursuit vers g3, d'où il visera f5 et renforcera la défense du roi. [%cal Gf1g3,Gg3f5] } )
-7. a4 { Ce pion empêche ...b5, qui chasserait le fou c4 en gagnant de l'espace à l'aile dame. [%cal Ra4b5] [%csl Gb5] }
-7... Ba7 { Le fou se range en a7 pour ne pas être pris pour cible par b4 ou d4. }
-8. Re1 { La tour protège e4 et libère f1 pour le cavalier b1. [%cal Ge1e4] }
+  11. Nf1 { En route vers g3, d'où le cavalier visera f5. [%cal Gf1g3,Gg3f5] } )
+7. a4 { Empêche ...b5, qui chasserait le fou c4. [%cal Ra4b5] [%csl Gb5] }
+7... Ba7
+8. Re1 { Renforce e4 et libère f1 pour le cavalier b1. [%cal Ge1e4] }
 8... O-O
-9. h3 { Empêche ...Bg4 et ...Ng4, deux coups qui gêneraient le cavalier f3 et viseraient f2. [%csl Gg4] }
-9... h6 { Les Noirs prennent la même précaution contre Bg5 et Ng5. }
-10. Nbd2 { Le cavalier se développe vers f1 : il ne bloque pas le fou c1 longtemps. [%cal Gd2f1] }
+9. h3 { Empêche ...Bg4 et ...Ng4. [%csl Gg4] }
+9... h6
+10. Nbd2 { Le cavalier part vers f1, puis g3. [%cal Gd2f1] }
 10... Re8
-11. Nf1 { Dernière étape avant g3 ou e3 : de là, le cavalier visera f5 et d5, et le fou c1 respirera enfin. [%cal Gf1g3,Gg3f5] }
+11. Nf1 { En route vers g3, d'où le cavalier visera f5. [%cal Gf1g3,Gg3f5] }
 *

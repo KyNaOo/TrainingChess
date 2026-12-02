@@ -27,6 +27,13 @@ export const fenSchema = z.string().refine(isLegalFen, "FEN invalide ou position
 
 const nonEmptyText = z.string().trim().min(1, "Texte vide");
 
+/**
+ * Textes courts : le panneau à côté de l'échiquier est étroit. Le résumé tient
+ * en 2–3 lignes, une explication de coup en une phrase.
+ */
+export const MAX_SUMMARY_LENGTH = 200;
+export const MAX_COMMENT_LENGTH = 100;
+
 export const openingIdSchema = z
   .string()
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "Identifiant attendu en kebab-case (ex. italian-game)");
@@ -42,13 +49,8 @@ export const openingMetaSchema = z.strictObject({
   /** Rang d'affichage sur le tableau de bord : 1 = la plus populaire. */
   popularity: z.int().positive(),
   keyPosition: fenSchema,
-  summary: nonEmptyText,
-  keyIdeas: z.array(nonEmptyText).min(1),
-  pawnStructures: nonEmptyText,
-  typicalPlans: z.strictObject({
-    white: nonEmptyText,
-    black: nonEmptyText,
-  }),
+  /** Résumé affiché en haut du panneau, repliable. */
+  summary: nonEmptyText.max(MAX_SUMMARY_LENGTH, `Résumé trop long (${MAX_SUMMARY_LENGTH} caractères au plus)`),
   reviewed: z.boolean(),
 });
 
@@ -71,7 +73,9 @@ export const moveSchema = z.strictObject({
   /** Camp qui joue ce coup. */
   side: sideSchema,
   /** Explication du coup affichée dans le panneau (Tuto et entraînement), sans les annotations `[%…]`. */
-  comment: nonEmptyText.nullable(),
+  comment: nonEmptyText
+    .max(MAX_COMMENT_LENGTH, `Explication trop longue (${MAX_COMMENT_LENGTH} caractères au plus, une phrase)`)
+    .nullable(),
   arrows: z.array(arrowSchema),
   highlights: z.array(highlightSchema),
 });

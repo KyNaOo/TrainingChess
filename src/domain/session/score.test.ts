@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { TrainAttempt } from "./machine";
+import type { TrainAttempt } from "./trainer";
 import { computeScore } from "./score";
 
 const attempt = (lineIndex: number, movesRequested: number, movesFoundFirstTry: number, failed = false): TrainAttempt => ({

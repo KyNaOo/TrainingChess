@@ -3,17 +3,21 @@ import { initialTrainingOrder } from "../../src/domain/session/queue";
 import { formatPercent } from "../../src/lib/format";
 import {
   currentLineIndex,
-  finishLearnStep,
+  explanation,
   lineAt,
   openingById,
+  openSession,
+  panelDetail,
   playerMoveCount,
   playTrainLine,
+  screen,
+  tutorialButton,
 } from "./support/session";
 
 /**
  * Parcours complet exigé par CLAUDE.md, sur une vraie ouverture : accueil →
- * ouverture → Apprendre → S'entraîner (une ligne ratée, les autres réussies)
- * → bilan. Tourne sur les projets desktop et mobile.
+ * ouverture → Tuto sur une variante → entraînement (une ligne ratée, les
+ * autres réussies) → bilan. Tourne sur les projets desktop et mobile.
  */
 const OPENING = openingById("italian-game");
 const SEED = 7;
@@ -22,15 +26,25 @@ const TEST_PARAMS = `?seed=${SEED}&delay=0`;
 
 test.slow();
 
-test("parcours complet : accueil, Apprendre, une ligne ratée à l'entraînement, bilan", async ({ page }) => {
+test("parcours complet : accueil, Tuto, une ligne ratée à l'entraînement, bilan", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("navigation", { name: "Ouvertures" }).getByRole("link", { name: OPENING.name, exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/openings/${OPENING.id}/$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(OPENING.name);
 
   // La session vit en mémoire : recharger avec les paramètres de test la recommence à l'identique.
-  await page.goto(`/openings/${OPENING.id}/${TEST_PARAMS}`);
-  await finishLearnStep(page, { opening: OPENING, navigate: false });
+  await openSession(page, { opening: OPENING, query: TEST_PARAMS });
+
+  // Tuto : jusqu'au premier choix de l'adversaire, puis la Défense des deux cavaliers.
+  await tutorialButton(page).click();
+  await page.getByRole("button", { name: "Aller au dernier coup" }).click();
+  const choices = page.getByTestId("choices").getByRole("button");
+  await expect(choices).toHaveCount(3);
+  await choices.filter({ hasText: "Deux cavaliers" }).click();
+  await expect(panelDetail(page)).toHaveText("Deux cavaliers, 4.d3 Be7");
+  await expect(explanation(page)).toContainText("4. d3");
+  await tutorialButton(page).click();
+  await expect(screen(page)).toHaveAttribute("data-mode", "train");
 
   // File : l'ordre mélangé par la graine, puis la première ligne, ratée, remise en fin de file.
   const order = initialTrainingOrder(OPENING.lines.length, SEED);

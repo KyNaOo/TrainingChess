@@ -23,16 +23,17 @@ export default async function OpeningPage({ params }: PageProps<"/openings/[id]"
   if (opening === undefined) notFound();
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-8">
-      <header className="flex flex-col gap-2">
+    <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 px-4 py-4 lg:py-6">
+      {/* En-tête compact : l'échiquier doit rester visible sans défiler. */}
+      <header className="flex flex-wrap items-center gap-x-4 gap-y-1">
         <Link href="/" className="text-sm text-foreground/70 underline-offset-4 hover:underline">
           {strings.session.backToOpenings}
         </Link>
-        <h1 className="text-2xl font-semibold tracking-tight">{opening.name}</h1>
-        <ReviewBadge reviewed={opening.reviewed} />
-        <p className="text-foreground/80">
+        <h1 className="text-xl font-semibold tracking-tight">{opening.name}</h1>
+        <p className="text-sm text-foreground/80">
           {strings.session.playing} {strings.sides[opening.side]}
         </p>
+        <ReviewBadge reviewed={opening.reviewed} />
       </header>
       <SessionView opening={opening} />
     </main>

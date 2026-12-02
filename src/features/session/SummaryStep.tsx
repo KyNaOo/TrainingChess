@@ -3,13 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useRef } from "react";
 import type { Opening } from "@/domain/content/schema";
-import type { SessionState } from "@/domain/session/machine";
+import type { TrainerState } from "@/domain/session/trainer";
 import { computeScore } from "@/domain/session/score";
 import { formatPercent } from "@/lib/format";
 import { strings } from "@/lib/strings";
 import { buttonClass, primaryButtonClass } from "./styles";
 
-type SummaryState = Extract<SessionState, { phase: "summary" }>;
+type SummaryState = Extract<TrainerState, { phase: "summary" }>;
 
 export interface SummaryStepProps {
   opening: Opening;

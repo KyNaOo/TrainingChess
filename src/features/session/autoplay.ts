@@ -1,4 +1,4 @@
-import { shouldAutoplayOpponent } from "@/domain/session/machine";
+import { shouldAutoplayOpponent } from "@/domain/session/trainer";
 import type { SessionStoreApi } from "./store";
 
 /** Minuteries injectées : `window` en production, une fausse horloge dans les tests. */
@@ -13,7 +13,7 @@ export const OPPONENT_MOVE_DELAY_MS = 500;
 /**
  * Joue les coups adverses automatiquement : quand `shouldAutoplayOpponent`
  * est vrai, envoie `advance` après `delayMs`. Un changement d'état avant
- * l'échéance (← dans Apprendre, par exemple) annule le coup programmé.
+ * l'échéance (◀, Tuto…) annule le coup programmé.
  *
  * Renvoie la fonction de désabonnement, qui annule aussi le coup en attente.
  */

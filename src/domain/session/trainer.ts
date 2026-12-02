@@ -98,6 +98,11 @@ export interface Tutorial {
   /** Nœud affiché dans l'arbre des coups. */
   node: number;
   feedback: TutorialFeedback;
+  /**
+   * Vrai après ◀ ou ◀◀ : l'adversaire ne rejoue pas tout seul le coup qu'on
+   * vient de défaire, c'est l'utilisateur qui réavance (▶).
+   */
+  rewound: boolean;
 }
 
 export type TrainerState =
@@ -173,7 +178,7 @@ function toggleTutorial(context: TrainerContext, state: PlayState): PlayState {
   const { current } = state.training;
   if (state.tutorial === null) {
     const node = nodeAlongLine(context.tree, context.lines, current.lineIndex, current.ply);
-    return { ...state, review: null, tutorial: { node, feedback: { kind: "none" } } };
+    return { ...state, review: null, tutorial: { node, feedback: { kind: "none" }, rewound: false } };
   }
   if (lineComplete(context, current)) return { ...state, tutorial: null };
   // Ligne en cours : elle recommence, en gardant son éventuel échec.
@@ -188,10 +193,10 @@ function tutorialTransition(
   event: TrainerEvent,
 ): PlayState {
   const { tree } = context;
-  const go = (node: number, feedback: TutorialFeedback = { kind: "none" }): PlayState =>
-    node === tutorial.node && feedback.kind === tutorial.feedback.kind
+  const go = (node: number, feedback: TutorialFeedback = { kind: "none" }, rewound = false): PlayState =>
+    node === tutorial.node && feedback.kind === tutorial.feedback.kind && rewound === tutorial.rewound
       ? state
-      : { ...state, tutorial: { node, feedback } };
+      : { ...state, tutorial: { node, feedback, rewound } };
   const children = childrenOf(tree, tutorial.node);
   const only = children.length === 1 ? children[0] : undefined;
 
@@ -207,17 +212,20 @@ function tutorialTransition(
       return child === undefined ? state : go(child.id);
     }
     case "advance":
-      return only !== undefined && sideToMove(tree, tutorial.node) !== context.side ? go(only.id) : state;
+      // La réponse automatique garde le « Bon coup » du joueur affiché.
+      return only !== undefined && sideToMove(tree, tutorial.node) !== context.side
+        ? go(only.id, tutorial.feedback)
+        : state;
     case "forward":
       return only === undefined ? state : go(only.id);
     case "last":
       return go(lastOfBranch(tree, tutorial.node));
     case "back": {
       const parent = nodeAt(tree, tutorial.node).parent;
-      return parent === null ? state : go(parent);
+      return parent === null ? state : go(parent, { kind: "none" }, true);
     }
     case "first":
-      return go(ROOT_ID);
+      return tutorial.node === ROOT_ID ? state : go(ROOT_ID, { kind: "none" }, true);
     default:
       return state;
   }
@@ -371,7 +379,11 @@ export function shouldAutoplayOpponent(context: TrainerContext, state: TrainerSt
   if (state.phase !== "play") return false;
   if (state.tutorial !== null) {
     const { node } = state.tutorial;
-    return sideToMove(context.tree, node) !== context.side && childrenOf(context.tree, node).length === 1;
+    return (
+      !state.tutorial.rewound &&
+      sideToMove(context.tree, node) !== context.side &&
+      childrenOf(context.tree, node).length === 1
+    );
   }
   if (state.review !== null) return false;
   const next = nextTrainMove(context, state);

@@ -187,7 +187,7 @@ describe("revue des coups pendant l'entraînement (◀ ▶)", () => {
 describe("Tuto", () => {
   it("s'ouvre sur la position en cours de l'entraînement et montre le coup du joueur", () => {
     const state = run(WHITE, [play("e2e4"), advance, tuto], start(WHITE));
-    expect(playing(state).tutorial).toEqual({ node: expect.any(Number), feedback: { kind: "none" } });
+    expect(playing(state).tutorial).toEqual({ node: expect.any(Number), feedback: { kind: "none" }, rewound: false });
     expect(displayedMove(WHITE, state)?.san).toBe("e5");
     const step = tutorialStep(WHITE, state);
     expect(step).toMatchObject({ kind: "player-move", move: { san: "Nf3", comment: "Pourquoi Nf3" } });
@@ -233,6 +233,7 @@ describe("Tuto", () => {
     expect(shouldAutoplayOpponent(WHITE, sicilian)).toBe(true);
     expect(movableSide(WHITE, sicilian)).toBeNull();
     const end = run(WHITE, [advance], sicilian);
+    expect(playing(end).tutorial?.feedback).toEqual({ kind: "correct" });
     expect(tutorialStep(WHITE, end)).toEqual({ kind: "end" });
     expect(movableSide(WHITE, end)).toBeNull();
   });
@@ -243,6 +244,19 @@ describe("Tuto", () => {
     expect(displayedMove(WHITE, backed)?.san).toBe("e4");
     const open = run(WHITE, [play("e7e5")], backed);
     expect(displayedMove(WHITE, open)?.san).toBe("e5");
+  });
+
+  it("après ◀, l'adversaire ne rejoue pas tout seul : ▶ réavance", () => {
+    const sicilian = run(WHITE, [tuto, play("e2e4"), play("c7c5"), play("g1f3"), advance], start(WHITE));
+    const backed = run(WHITE, [back], sicilian);
+    expect(tutorialStep(WHITE, backed)).toMatchObject({ kind: "opponent-move", move: { san: "d6" } });
+    expect(shouldAutoplayOpponent(WHITE, backed)).toBe(false);
+    expect(canGoForward(WHITE, backed)).toBe(true);
+    const replayed = run(WHITE, [forward], backed);
+    expect(displayedMove(WHITE, replayed)?.san).toBe("d6");
+    // En repartant vers l'avant, le coup adverse automatique revient.
+    const again = run(WHITE, [back, back, forward], replayed);
+    expect(shouldAutoplayOpponent(WHITE, again)).toBe(true);
   });
 
   it("◀◀ revient au début ; ▶ et ▶▶ avancent tant qu'il n'y a qu'un coup possible", () => {

@@ -1,6 +1,5 @@
 import { readFileSync } from "node:fs";
 import { expect, type Page } from "@playwright/test";
-import { moveLabel } from "../../../src/domain/chess/notation";
 import type { Opening } from "../../../src/domain/content/schema";
 
 // Contenu réel, généré par `pnpm content:build` (lancé par `pnpm build` avant les tests).
@@ -31,10 +30,15 @@ async function settleLayout(page: Page) {
   );
 }
 
-/** Clique au centre d'une case (échiquier orienté côté Blancs). */
+/**
+ * Clique au centre d'une case (échiquier orienté côté Blancs). Sur mobile, le
+ * panneau est sous l'échiquier : après un clic dans le panneau, on remonte
+ * jusqu'à l'échiquier, comme le ferait l'utilisateur.
+ */
 export async function clickSquare(page: Page, square: string) {
-  await settleLayout(page);
   const board = page.getByRole("application", { name: "Échiquier" });
+  await board.scrollIntoViewIfNeeded();
+  await settleLayout(page);
   const box = await board.boundingBox();
   if (box === null) throw new Error("Échiquier introuvable");
   const file = square.charCodeAt(0) - "a".charCodeAt(0);
@@ -48,73 +52,55 @@ export async function playUci(page: Page, uci: string) {
   await clickSquare(page, uci.slice(2, 4));
 }
 
-/** Titre de l'encadré d'explication (Apprendre) : le dernier coup joué, ou la position de départ. */
-export const explanationTitle = (page: Page) => page.getByTestId("explanation").locator("p").first();
-
-export function labelAt(lineIndex: number, ply: number, opening: Opening = OPENING): string {
-  const move = opening.lines[lineIndex]?.moves[ply - 1];
-  return move === undefined ? "Position de départ" : moveLabel(ply - 1, move.san);
-}
-
 export function lineAt(lineIndex: number, opening: Opening = OPENING) {
   const line = opening.lines[lineIndex];
   if (line === undefined) throw new Error(`Ligne ${lineIndex} introuvable`);
   return line;
 }
 
-/** Apprendre : joue toute la ligne en attendant chaque coup adverse automatique. */
-export async function solveLearnLine(page: Page, lineIndex: number, opening: Opening = OPENING) {
-  for (const [ply, move] of lineAt(lineIndex, opening).moves.entries()) {
-    if (move.side !== opening.side) continue;
-    await expect(explanationTitle(page)).toHaveText(labelAt(lineIndex, ply, opening));
-    await playUci(page, move.uci);
-  }
-  await expect(page.getByText("Ligne terminée.")).toBeVisible();
+/** Ouvre la session d'une ouverture (l'entraînement démarre tout de suite). */
+export async function openSession(page: Page, { opening = OPENING, query = "" } = {}) {
+  await page.goto(`/openings/${opening.id}/${query}`);
+  await expect(screen(page)).toBeVisible();
 }
 
-/** Ouvre la session (sauf `navigate: false`, page déjà ouverte) et termine l'étape Apprendre. */
-export async function finishLearnStep(page: Page, { opening = OPENING, navigate = true } = {}) {
-  if (navigate) await page.goto(`/openings/${opening.id}/`);
-  await page.getByRole("button", { name: "Commencer à apprendre les lignes" }).click();
-  for (const index of opening.lines.keys()) {
-    await solveLearnLine(page, index, opening);
-    if (index < opening.lines.length - 1) await page.getByRole("button", { name: "Ligne suivante" }).click();
-  }
-  await page.getByRole("button", { name: "Passer à l'entraînement" }).click();
-}
-
-// --- S'entraîner ------------------------------------------------------------
-
-export const trainStep = (page: Page) => page.getByTestId("train-step");
+export const screen = (page: Page) => page.getByTestId("session-screen");
 export const feedback = (page: Page) => page.getByTestId("feedback");
-export const remaining = (page: Page) => page.getByTestId("queue-remaining");
+export const prompt = (page: Page) => page.getByTestId("prompt");
+/** Entraînement : « Lignes restantes : N » ; Tuto : nom de la variante. */
+export const panelDetail = (page: Page) => page.getByTestId("panel-detail");
+export const explanation = (page: Page) => page.getByTestId("explanation");
+export const tutorialButton = (page: Page) => page.getByRole("button", { name: "Tuto" });
 /** Flèches et cases surlignées dessinées par chessground. */
 export const shapes = (page: Page) => page.locator(".cg-shapes line, .cg-shapes circle");
+export const arrows = (page: Page) => page.locator(".cg-shapes line");
 
-/** Ligne en cours : l'ordre de la file est mélangé par la graine de la session. */
+// --- Entraînement ------------------------------------------------------------
+
+/** Ligne d'entraînement en cours : l'ordre de la file est mélangé par la graine de la session. */
 export async function currentLineIndex(page: Page): Promise<number> {
-  return Number(await trainStep(page).getAttribute("data-line-index"));
+  return Number(await screen(page).getAttribute("data-line-index"));
 }
 
 /** Deux mauvais coups sur le premier coup du joueur (le premier coup attendu de chaque ligne est 1. e4). */
 async function missFirstMove(page: Page) {
-  await expect(trainStep(page)).toHaveAttribute("data-ply", "0");
+  await expect(screen(page)).toHaveAttribute("data-ply", "0");
   await playUci(page, "d2d4");
   await expect(feedback(page)).toHaveText("Pas tout à fait");
-  await expect(page.locator(".cg-shapes line")).toHaveCount(0);
+  await expect(arrows(page)).toHaveCount(0);
   await playUci(page, "a2a3");
   await expect(feedback(page)).toHaveText("Pas tout à fait : la flèche montre le bon coup, jouez-le.");
-  await expect(feedback(page)).toHaveAttribute("data-kind", "reveal");
-  await expect(page.locator(".cg-shapes line")).toHaveCount(1);
+  await expect(feedback(page)).toHaveAttribute("data-kind", "warning");
+  await expect(arrows(page)).toHaveCount(1);
 }
 
-/** S'entraîner : joue la ligne en cours jusqu'au bout, éventuellement en ratant le premier coup. */
+/** Joue la ligne d'entraînement en cours jusqu'au bout, éventuellement en ratant le premier coup. */
 export async function playTrainLine(page: Page, { miss = false, opening = OPENING } = {}): Promise<number> {
   const lineIndex = await currentLineIndex(page);
   if (miss) await missFirstMove(page);
   for (const [ply, move] of lineAt(lineIndex, opening).moves.entries()) {
     if (move.side !== opening.side) continue;
-    await expect(trainStep(page)).toHaveAttribute("data-ply", String(ply));
+    await expect(screen(page)).toHaveAttribute("data-ply", String(ply));
     await playUci(page, move.uci);
   }
   await expect(page.getByTestId("line-result")).toBeVisible();
@@ -122,13 +108,13 @@ export async function playTrainLine(page: Page, { miss = false, opening = OPENIN
 }
 
 /** Joue toute la file d'entraînement et ouvre le bilan ; avec `miss`, la première ligne est ratée (puis rejouée en fin de file). */
-export async function finishTraining(page: Page, { miss = false } = {}): Promise<number | null> {
-  const missed = await playTrainLine(page, { miss });
-  const replays = OPENING.lines.length - (miss ? 0 : 1);
+export async function finishTraining(page: Page, { miss = false, opening = OPENING } = {}): Promise<number | null> {
+  const missed = await playTrainLine(page, { miss, opening });
+  const replays = opening.lines.length - (miss ? 0 : 1);
   for (let index = 0; index < replays; index++) {
     await page.getByRole("button", { name: "Ligne suivante" }).click();
     await expect(page.getByTestId("line-result")).toHaveCount(0);
-    await playTrainLine(page);
+    await playTrainLine(page, { opening });
   }
   await page.getByRole("button", { name: "Voir le bilan" }).click();
   return miss ? missed : null;

@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/KyNaOo/TrainingChess/actions/workflows/ci.yml/badge.svg)](https://github.com/KyNaOo/TrainingChess/actions/workflows/ci.yml)
 
-Site web gratuit et open source pour **apprendre une ouverture d'échecs en une session**. Pas de compte, pas de connexion : on choisit une ouverture, on comprend ses idées, on apprend ses lignes coup par coup, puis on s'entraîne jusqu'à les maîtriser.
+Site web gratuit et open source pour **apprendre une ouverture d'échecs en une session**. Pas de compte, pas de connexion : on choisit une ouverture et on joue tout de suite sur l'échiquier : un bouton **Tuto** montre les coups à jouer, variante par variante, avec une brève explication, puis on s'entraîne jusqu'à maîtriser chaque ligne.
 
 **Site en ligne : https://kynaoo.github.io/TrainingChess/**
 
@@ -31,7 +31,14 @@ pnpm dev              # http://localhost:3000
 
 Une page de démo temporaire de l'échiquier est disponible sur `/demo/board` (coups, promotion, flèches, miniature).
 
-Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/italian-game`), qui enchaîne les étapes Comprendre, Apprendre, S'entraîner puis un écran de bilan (taux de réussite, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture »). La session vit en mémoire : recharger la page la recommence.
+Chaque ouverture a sa page de session sur `/openings/<id>` (par exemple `/openings/italian-game`), sur un seul écran :
+
+- un grand échiquier jouable tout de suite, en **entraînement** : l'adversaire répond selon les lignes, l'utilisateur retrouve ses coups ; une ligne ratée revient en fin de file ;
+- les boutons ◀◀ ◀ ▶ ▶▶ (et les touches ← →) pour revoir les coups joués ;
+- le bouton **Tuto** : une flèche verte montre le coup à jouer, le panneau explique pourquoi en une phrase ; quand l'adversaire a plusieurs réponses prévues, on choisit la variante à explorer, et ◀ revient en arrière pour essayer une autre branche ;
+- un panneau à droite (en dessous sur mobile) avec un résumé repliable de l'ouverture, la consigne et les retours « Bon coup » / « Pas tout à fait ».
+
+Quand chaque ligne est réussie, un écran de bilan affiche le taux de réussite et les lignes les plus ratées, avec « Recommencer » ou « Choisir une autre ouverture ». La session vit en mémoire : recharger la page la recommence.
 
 En attendant le tableau de bord, la page d'accueil liste les ouvertures disponibles.
 

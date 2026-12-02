@@ -1,12 +1,12 @@
 import { expect, test } from "@playwright/test";
 import { formatPercent } from "../../src/lib/format";
-import { finishLearnStep, finishTraining, lineAt, OPENING, playerMoveCount } from "./support/session";
+import { finishTraining, lineAt, OPENING, openSession, panelDetail, playerMoveCount } from "./support/session";
 
-// Apprendre puis toute la file d'entraînement avant chaque test.
+// Toute la file d'entraînement avant chaque test.
 test.slow();
 
 test("bilan après une ligne ratée : taux, ligne la plus ratée, puis « Recommencer »", async ({ page }) => {
-  await finishLearnStep(page);
+  await openSession(page, { query: "?delay=0" });
   const missed = await finishTraining(page, { miss: true });
   if (missed === null) throw new Error("ligne ratée attendue");
 
@@ -22,13 +22,12 @@ test("bilan après une ligne ratée : taux, ligne la plus ratée, puis « Recomm
   ]);
 
   await page.getByRole("button", { name: "Recommencer" }).click();
-  const steps = page.getByRole("navigation", { name: "Étapes de la session" });
-  await expect(steps.locator('[aria-current="step"]')).toHaveText("1Comprendre");
-  await expect(page.getByRole("button", { name: "Commencer à apprendre les lignes" })).toBeVisible();
+  await expect(page.locator("[data-phase]")).toHaveAttribute("data-phase", "play");
+  await expect(panelDetail(page)).toHaveText(`Lignes restantes : ${OPENING.lines.length}`);
 });
 
 test("bilan parfait : 100 %, aucune ligne ratée, retour au tableau de bord", async ({ page }) => {
-  await finishLearnStep(page);
+  await openSession(page, { query: "?delay=0" });
   await finishTraining(page);
 
   await expect(page.getByTestId("success-rate")).toHaveText(formatPercent(1));

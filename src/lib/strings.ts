@@ -32,29 +32,22 @@ export const strings = {
     advanced: "Avancé",
   },
 
-  /** Libellés des étapes de la session. */
-  steps: {
-    understand: "Comprendre",
-    learn: "Apprendre",
-    train: "S'entraîner",
-    summary: "Bilan",
-  },
-
   /** Page d'une ouverture (`/openings/[id]`). */
   session: {
     playing: "Vous jouez les",
     backToOpenings: "Toutes les ouvertures",
-    stepsLabel: "Étapes de la session",
-  },
-
-  /** Étape « Comprendre ». */
-  understand: {
-    keyIdeas: "Idées clés",
-    pawnStructures: "Structures de pions",
-    typicalPlans: "Plans typiques",
-    yourSide: "(votre camp)",
-    keyPosition: "Position caractéristique",
-    start: "Commencer à apprendre les lignes",
+    about: "À propos de l'ouverture",
+    controlsLabel: "Navigation dans les coups",
+    first: "Revenir au début",
+    previous: "Coup précédent",
+    next: "Coup suivant",
+    last: "Aller au dernier coup",
+    firstIcon: "◀◀",
+    previousIcon: "◀",
+    nextIcon: "▶",
+    lastIcon: "▶▶",
+    tutorial: "Tuto",
+    keyboardHint: "Touches ← et → : coup précédent et suivant.",
   },
 
   notFound: {
@@ -63,33 +56,30 @@ export const strings = {
     backToOpenings: "Retour aux ouvertures",
   },
 
-  /** Étape « Apprendre ». */
-  learn: {
-    line: "Ligne",
-    startPosition: "Position de départ",
-    yourMove: "À vous de jouer : trouvez le coup suivant.",
-    opponentMove: "L'adversaire joue…",
-    hint: "Pas tout à fait : la flèche montre le bon coup.",
-    lineComplete: "Ligne terminée.",
-    nextLine: "Ligne suivante",
-    startTraining: "Passer à l'entraînement",
-    previous: "Coup précédent",
-    next: "Coup suivant",
-    previousIcon: "←",
-    nextIcon: "→",
-    keyboardHint: "Les touches ← et → permettent de revoir les coups.",
-  },
-
-  /** Étape « S'entraîner ». */
+  /** Entraînement (mode par défaut de l'écran de session). */
   train: {
+    title: "Entraînement",
     remaining: "Lignes restantes",
-    yourMove: "À vous de jouer : retrouvez le coup suivant.",
+    yourMove: "À vous : retrouvez le coup suivant.",
     opponentMove: "L'adversaire joue…",
+    reviewing: "Vous revoyez les coups joués. ▶▶ pour reprendre.",
     reveal: "Pas tout à fait : la flèche montre le bon coup, jouez-le.",
     lineSucceeded: "Ligne réussie",
     lineFailed: "Ligne à revoir : elle reviendra en fin de file",
     nextLine: "Ligne suivante",
     showSummary: "Voir le bilan",
+  },
+
+  /** Mode Tuto. */
+  tutorial: {
+    title: "Tuto",
+    startPosition: "Position de départ",
+    playMove: "À jouer",
+    opponentMove: "L'adversaire répond…",
+    choose: "Choisissez la réponse de l'adversaire :",
+    end: "Fin de la variante. ◀ pour explorer une autre branche.",
+    hint: "Pas tout à fait : suivez la flèche.",
+    exitNote: "Quitter le Tuto fait recommencer la ligne en cours.",
   },
 
   /** Retours sur un coup, annoncés via `aria-live`. */

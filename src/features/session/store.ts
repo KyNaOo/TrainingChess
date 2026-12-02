@@ -1,12 +1,14 @@
 import { createStore, type StoreApi } from "zustand/vanilla";
-import {
-  initialSessionState,
-  type SessionContext,
-  type SessionEvent,
-  type SessionState,
-  transition,
-} from "@/domain/session/machine";
+import type { Opening } from "@/domain/content/schema";
 import { initialTrainingOrder } from "@/domain/session/queue";
+import {
+  createTrainerContext,
+  initialTrainerState,
+  type TrainerContext,
+  type TrainerEvent,
+  type TrainerState,
+  transition,
+} from "@/domain/session/trainer";
 
 /**
  * Store de session : une simple enveloppe autour du réducteur du domaine.
@@ -16,15 +18,15 @@ import { initialTrainingOrder } from "@/domain/session/queue";
  * seulement : recharger la page recommence la session.
  */
 export interface SessionStore {
-  context: SessionContext;
-  state: SessionState;
-  dispatch: (event: SessionEvent) => void;
+  context: TrainerContext;
+  state: TrainerState;
+  dispatch: (event: Exclude<TrainerEvent, { type: "restart" }>) => void;
   /**
-   * Démarre l'entraînement avec la file mélangée par la graine reçue à la
-   * création du store. Après « Recommencer », la graine est décalée d'un cran :
-   * le nouvel entraînement suit un autre ordre, toujours reproductible.
+   * Depuis l'écran de fin : nouvel entraînement. La graine reçue à la création
+   * du store est décalée d'un cran à chaque fois : le nouvel entraînement
+   * suit un autre ordre, toujours reproductible.
    */
-  startTraining: () => void;
+  restart: () => void;
 }
 
 export interface SessionStoreOptions {
@@ -34,10 +36,16 @@ export interface SessionStoreOptions {
 
 export type SessionStoreApi = StoreApi<SessionStore>;
 
-export function createSessionStore(context: SessionContext, { seed }: SessionStoreOptions): SessionStoreApi {
+export function createSessionStore(
+  opening: Pick<Opening, "side" | "lines">,
+  { seed }: SessionStoreOptions,
+): SessionStoreApi {
+  const context = createTrainerContext(opening);
+  const order = (round: number) => initialTrainingOrder(context.lines.length, seed + round);
+
   return createStore<SessionStore>()((set, get) => {
-    let trainingRound = 0;
-    const dispatch = (event: SessionEvent) => {
+    let round = 0;
+    const apply = (event: TrainerEvent) => {
       const current = get().state;
       const next = transition(context, current, event);
       // Événement ignoré par le réducteur : pas de notification inutile.
@@ -45,12 +53,12 @@ export function createSessionStore(context: SessionContext, { seed }: SessionSto
     };
     return {
       context,
-      state: initialSessionState(),
-      dispatch,
-      startTraining: () => {
-        const before = get().state;
-        dispatch({ type: "start-training", order: initialTrainingOrder(context.lines.length, seed + trainingRound) });
-        if (get().state !== before) trainingRound += 1;
+      state: initialTrainerState(context, order(round)),
+      dispatch: apply,
+      restart: () => {
+        if (get().state.phase !== "summary") return;
+        round += 1;
+        apply({ type: "restart", order: order(round) });
       },
     };
   });

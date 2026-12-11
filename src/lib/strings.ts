@@ -15,9 +15,23 @@ export const strings = {
     description: "Apprendre une ouverture d'échecs en une session, gratuitement et sans compte.",
   },
 
-  /** Page d'accueil provisoire, avant le tableau de bord. */
-  home: {
+  /** Tableau de bord (`/`). */
+  dashboard: {
+    filtersLabel: "Filtrer les ouvertures",
+    search: "Rechercher",
+    searchPlaceholder: "Nom de l'ouverture",
+    side: "Camp",
+    level: "Niveau",
+    all: "Tous",
     openingsLabel: "Ouvertures",
+    openingCount: { one: "ouverture", other: "ouvertures" },
+    lineCount: { one: "ligne", other: "lignes" },
+    /** Suivi du nom de l'ouverture : nom accessible de la miniature. */
+    keyPosition: "Position caractéristique :",
+    empty: "Aucune ouverture ne correspond.",
+    clearFilters: "Effacer les filtres",
+    /** Sépare camp, niveau et nombre de lignes sur une carte (décoratif). */
+    separator: "·",
   },
 
   /** Camp joué par l'utilisateur dans l'ouverture. */

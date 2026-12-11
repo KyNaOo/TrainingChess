@@ -1,0 +1,93 @@
+[Event "Défense Caro-Kann"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. e4 { # Classique, 11.Bd2 }
+1... c6 { Prépare ...d5 sans enfermer le fou c8, contrairement à la française. [%cal Gc6d5] }
+2. d4
+2... d5 { Attaque e4 : les Blancs doivent l'avancer, l'échanger ou le défendre. [%cal Gd5e4] [%csl Re4] }
+3. Nc3
+( 3. e5 { # Avance, variante Short }
+  3... Bf5 { Le fou sort avant ...e6, qui l'aurait enfermé. [%cal Gc8f5] }
+  4. Nf3
+  ( 4. h4 { # Avance, 4.h4 }
+    4... h5 { Stoppe le pion h4, qui menaçait de chasser le fou f5 avec g4 et h5. [%csl Gh5] }
+    5. Bd3
+    5... Bxd3 { Échange le fou blanc, qui venait contester la diagonale du fou f5. }
+    6. Qxd3
+    6... Qa5+ { L'échec oblige les Blancs à s'interposer, souvent avec Nd2 qui bouche le fou c1. [%cal Ga5e1] }
+    7. Nd2
+    7... e6
+    8. Nf3
+    8... Nh6 { Le cavalier se dirige vers f5. [%cal Gh6f5] }
+    9. O-O
+    9... Nf5 { Bien placé : le pion h5 empêche g4 de le chasser. [%cal Gf5d4] [%csl Gf5] } )
+  4... e6 { Soutient d5 et ouvre la route au fou f8. [%csl Gd5] }
+  5. Be2
+  5... c5 { Attaque d4, la base de la chaîne de pions blanche. [%cal Gc5d4] [%csl Rd4] }
+  6. Be3
+  6... cxd4 { Ouvre la colonne c et libère c6 pour le cavalier b8. }
+  7. Nxd4
+  7... Ne7 { Le cavalier soutient d5 et laisse c6 au cavalier b8. [%cal Ge7d5] }
+  8. O-O
+  8... Nbc6 { Pression sur d4 et e5, les points clés du centre blanc. [%cal Gc6d4,Gc6e5] }
+  9. Bb5
+  9... a6 { Si le fou prend en c6, les Noirs gardent la paire de fous. }
+  10. Bxc6+
+  10... bxc6 { Reprend vers le centre : le pion c6 renforce d5. [%csl Gd5] } )
+( 3. exd5 { # Échange }
+  3... cxd5 { Reprend du pion c : la structure symétrique promet un jeu égal. }
+  4. Bd3
+  ( 4. c4 { # Attaque Panov }
+    4... Nf6 { Défend d5, attaqué par le pion c4. [%cal Gf6d5] }
+    5. Nc3
+    5... e6 { Soutient d5 et ouvre la diagonale du fou f8 vers b4. [%cal Gf8b4] }
+    6. Nf3
+    6... Bb4 { Cloue le cavalier c3, qui attaquait d5. [%cal Gb4c3] }
+    7. cxd5
+    7... Nxd5 { Le cavalier se poste devant le pion isolé d4, sa meilleure case. [%csl Gd5,Rd4] }
+    8. Bd2
+    8... Nc6 { Ajoute de la pression sur d4, le point faible des Blancs. [%cal Gc6d4] }
+    9. Bd3
+    9... O-O )
+  4... Nc6 { Développe en visant d4. [%cal Gc6d4] }
+  5. c3
+  5... Nf6
+  6. Bf4
+  6... Bg4 { Sort le fou avant ...e6, en attaquant la dame d1. [%cal Gg4d1] }
+  7. Qb3
+  7... Qd7 { Protège b7, attaqué par la dame blanche. [%cal Rb3b7] [%csl Gb7] }
+  8. Nd2
+  8... e6
+  9. Ngf3
+  9... Bd6 { Propose l'échange du fou f4, très actif sur la diagonale b8-h2. [%cal Gd6f4] }
+  10. Bxd6
+  10... Qxd6
+  11. O-O
+  11... O-O )
+3... dxe4 { Cède le centre contre un développement libre des pièces noires. }
+4. Nxe4
+4... Bf5 { Le fou sort avant ...e6 en attaquant le cavalier e4. [%cal Gf5e4] }
+5. Ng3
+5... Bg6 { Le fou reste sur la diagonale b1-h7, où il gêne le jeu blanc. }
+6. h4
+6... h6 { Si h5 chasse le fou, il aura la case h7. [%cal Gg6h7] }
+7. Nf3
+7... Nd7 { Empêche Ne5, qui viendrait attaquer le fou g6. [%csl Ge5] }
+8. h5
+8... Bh7
+9. Bd3
+9... Bxd3 { Échange le meilleur fou blanc, celui qui visait le roque noir. }
+10. Qxd3
+10... e6 { Ouvre la diagonale du fou f8 ; les pions c6 et e6 tiennent d5. [%csl Gd5] }
+11. Bd2
+( 11. Bf4 { # Classique, 11.Bf4 }
+  11... Qa5+ { L'échec renvoie le fou en d2, où il ne surveille plus e5. [%cal Ga5e1] }
+  12. Bd2
+  12... Qc7 { La dame prend le contrôle de e5 et laisse le choix du roque. [%csl Ge5] }
+  13. O-O-O
+  13... Ngf6 { Développe le dernier cavalier en surveillant e4. [%cal Gf6e4] } )
+11... Ngf6 { Développe le dernier cavalier en surveillant e4. [%cal Gf6e4] }
+12. O-O-O
+12... Be7 { Prépare le petit roque, à l'opposé du roi blanc. }
+*

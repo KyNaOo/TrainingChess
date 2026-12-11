@@ -1,0 +1,11 @@
+{
+  "id": "caro-kann",
+  "name": "Défense Caro-Kann",
+  "eco": ["B12", "B13", "B14", "B19"],
+  "side": "black",
+  "level": "beginner",
+  "popularity": 2,
+  "keyPosition": "rn1qkbnr/pp2pppp/2p5/5b2/3PN3/8/PPP2PPP/R1BQKBNR w KQkq - 1 5",
+  "summary": "Les Noirs bâtissent un centre solide avec c6 et d5, sortent leur fou des cases blanches avant de jouer e6, puis contre-attaquent sans prendre de risques.",
+  "reviewed": false
+}

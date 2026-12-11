@@ -136,7 +136,7 @@ Chaque ouverture vit dans `content/openings/<id>/` :
 
 Les commentaires sont originaux, en français, en une phrase courte orientée « pourquoi ». `reviewed` ne passe à `true` qu'après relecture par un joueur compétent.
 
-La première ouverture est la **Partie italienne** (`content/openings/italian-game/`, en cours de relecture). `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e. Les exemples valides et invalides des tests du script sont dans `scripts/__fixtures__/`.
+Ouvertures disponibles, toutes en cours de relecture : la **Partie italienne** (Blancs, `content/openings/italian-game/`) et la **Défense Caro-Kann** (Noirs, `content/openings/caro-kann/`). `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e. Les exemples valides et invalides des tests du script sont dans `scripts/__fixtures__/`.
 
 ## Déploiement
 

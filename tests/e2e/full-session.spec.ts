@@ -28,7 +28,7 @@ test.slow();
 
 test("parcours complet : accueil, Tuto, une ligne ratée à l'entraînement, bilan", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Ouvertures" }).getByRole("link", { name: OPENING.name, exact: true }).click();
+  await page.getByRole("list", { name: "Ouvertures" }).getByRole("link", { name: OPENING.name, exact: true }).click();
   await expect(page).toHaveURL(new RegExp(`/openings/${OPENING.id}/$`));
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(OPENING.name);
 

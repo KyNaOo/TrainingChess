@@ -11,7 +11,7 @@ Site web gratuit et open source pour **apprendre une ouverture d'échecs en une 
 
 ## Le parcours
 
-1. **Accueil** : la liste des ouvertures (le tableau de bord avec filtres et recherche arrive en phase 3).
+1. **Tableau de bord** : une carte par ouverture (nom, camp, niveau, nombre de lignes, miniature de la position caractéristique), triées par popularité. Filtres par camp et par niveau, recherche par nom (casse et accents ignorés).
 2. **Clic sur une ouverture** (`/openings/<id>`, par exemple [`/openings/italian-game`](https://kynaoo.github.io/TrainingChess/openings/italian-game/)) : un seul écran.
    - Un **grand échiquier jouable tout de suite**, en **entraînement** : l'adversaire répond selon les lignes de l'ouverture, l'utilisateur doit retrouver ses coups. Première erreur : « Pas tout à fait ». Deuxième : une flèche montre le bon coup, et la ligne ratée revient en fin de file.
    - Le bouton **Tuto** : une flèche verte montre le coup à jouer et le panneau explique pourquoi en une phrase. Quand l'adversaire a plusieurs réponses prévues, une flèche et un bouton par variante permettent de choisir celle à explorer ; ◀ revient en arrière pour essayer une autre branche.
@@ -74,14 +74,15 @@ flowchart LR
 content/openings/<id>/   meta.json + lines.pgn d'une ouverture
 scripts/                 content:build (PGN → JSON validé) et ses fixtures
 src/
-  app/                   routes : accueil, /openings/[id] (une page statique par ouverture)
+  app/                   routes : tableau de bord, /openings/[id] (une page statique par ouverture)
   features/
     board/               wrapper chessground : interactif ou miniature
+    dashboard/           grille des ouvertures, filtres et recherche
     session/             écran unique (SessionScreen), bilan, store Zustand, view.ts
     review/              badge « Contenu en cours de relecture »
   domain/                aucun import React ni Next
     chess/               helpers chessops : positions, SAN/UCI, commentaires PGN
-    content/             schémas Zod du contenu, extraction des lignes d'un PGN
+    content/             schémas Zod du contenu, extraction des lignes d'un PGN, filtres du tableau de bord
     session/             arbre des coups, machine à états, file d'entraînement, score
   lib/                   chaînes d'interface (français), formatage, accès au contenu
 tests/e2e/               Playwright

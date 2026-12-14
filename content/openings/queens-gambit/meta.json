@@ -1,0 +1,11 @@
+{
+  "id": "queens-gambit",
+  "name": "Gambit Dame",
+  "eco": ["D06", "D09", "D18", "D27", "D47", "D58", "D67"],
+  "side": "white",
+  "level": "intermediate",
+  "popularity": 3,
+  "keyPosition": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+  "summary": "Les Blancs offrent le pion c4 pour détourner le pion d5 et dominer le centre. Ce gambit ne coûte rien : le pion se récupère presque toujours.",
+  "reviewed": false
+}

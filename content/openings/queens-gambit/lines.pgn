@@ -1,0 +1,106 @@
+[Event "Gambit Dame"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. d4 { # Orthodoxe — Occupe le centre : la dame protège déjà le pion d4. [%csl Gd4] }
+1... d5
+2. c4 { Attaque d5 : si ...dxc4, les Blancs prendront le centre avec e4. [%cal Gc4d5,Ge2e4] }
+2... e6
+( 2... c6 { # Slave, 4...dxc4 }
+  3. Nf3
+  3... Nf6
+  4. Nc3 { Ajoute une pièce contre d5 et prépare e4. [%cal Gc3d5,Gc3e4] }
+  4... dxc4
+  ( 4... e6 { # Semi-slave, Meran }
+    5. e3 { Solide : soutient d4 et ouvre la route au fou f1. [%cal Gf1d3] }
+    5... Nbd7
+    6. Bd3 { Développe le fou ; si ...dxc4, il reprendra le pion. [%cal Gd3c4] }
+    6... dxc4
+    7. Bxc4
+    7... b5
+    8. Bd3 { Le fou se replace sur la diagonale du roque noir et soutient e4. [%cal Gd3h7,Ge3e4] }
+    8... Bb7
+    9. O-O
+    9... a6
+    10. e4 { Prend le centre avec deux pions avant que ...c5 ne le conteste. [%csl Gd4,Ge4] }
+    10... c5
+    11. d5 { Gagne de l'espace et coupe le fou b7 de la grande diagonale. [%cal Rb7e4] [%csl Gd5] } )
+  5. a4 { Empêche ...b5, qui défendrait le pion c4. [%csl Gb5] }
+  5... Bf5
+  6. e3 { Ouvre la diagonale du fou f1, qui reprendra le pion c4. [%cal Gf1c4] }
+  6... e6
+  7. Bxc4
+  7... Bb4
+  8. O-O
+  8... O-O
+  9. Qe2 { Prépare e4 pour gagner de l'espace au centre. [%cal Ge3e4] }
+  9... Nbd7
+  10. e4 { Le centre avance en chassant le fou f5. [%cal Ge4f5] }
+  10... Bg6
+  11. Bd3 { Protège e4 et éloigne le fou des attaques de ...Nb6. [%csl Ge4] } )
+( 2... dxc4 { # Gambit Dame accepté }
+  3. Nf3 { Empêche ...e5 : rien ne presse pour reprendre le pion. [%csl Ge5] }
+  3... Nf6
+  4. e3 { Ouvre la diagonale du fou f1, qui reprendra le pion c4. [%cal Gf1c4] }
+  4... e6
+  5. Bxc4
+  5... c5
+  6. O-O
+  6... a6
+  7. a4 { Empêche ...b5, qui chasserait le fou c4 avec gain de temps. [%csl Gb5] }
+  7... Nc6
+  8. Qe2 { Libère d1 pour une tour, face à la dame noire. [%cal Gf1d1] }
+  8... cxd4
+  9. Rd1 { La tour attaque d4 et s'installe sur la colonne ouverte. [%cal Gd1d4] }
+  9... Be7
+  10. exd4 { Le pion d4 sera isolé, mais les pièces blanches sont très actives. [%csl Yd4] }
+  10... O-O
+  11. Nc3 )
+( 2... e5 { # Contre-gambit Albin }
+  3. dxe5 { Accepte le pion : les Noirs n'ont pas de compensation suffisante. }
+  3... d4
+  4. Nf3 { Développe ; 4.e3? permettrait le piège de Lasker (...Bb4+ puis ...dxe3). }
+  4... Nc6
+  5. g3 { Le fou ira en g2, sur la grande diagonale. [%cal Gf1g2,Gg2b7] }
+  5... Nge7
+  6. Bg2
+  6... Ng6
+  7. O-O
+  7... Ngxe5
+  8. Nxe5
+  8... Nxe5
+  9. b3 { Prépare Bb2 pour attaquer le pion avancé d4. [%cal Gc1b2,Gb2d4] } )
+3. Nc3 { Ajoute une pièce contre d5 et prépare e4. [%cal Gc3d5,Gc3e4] }
+3... Nf6
+4. Bg5 { Cloue le cavalier f6, défenseur de d5, sur la dame d8. [%cal Gg5d8] }
+4... Be7
+5. e3 { Soutient d4 et ouvre la diagonale du fou f1. [%cal Gf1d3] }
+5... O-O
+6. Nf3
+6... Nbd7
+( 6... h6 { # Tartakower }
+  7. Bh4 { Garde le clouage du cavalier f6. [%cal Gh4d8] }
+  7... b6
+  8. cxd5 { Ouvre le centre avant que le fou noir ne vienne en b7 soutenir d5. [%cal Gc3d5] }
+  8... Nxd5
+  9. Bxe7
+  9... Qxe7
+  10. Nxd5 { Après ...exd5, le pion d5 bouchera la diagonale que ...b6 préparait pour le fou. [%csl Rd5] }
+  10... exd5
+  11. Rc1 { La tour s'installe sur la colonne c, où les Noirs veulent jouer ...c5. [%cal Gc1c7] }
+  11... Be6
+  12. Qa4 { Prépare Qa3, qui pèsera sur le pion c5 dès que les Noirs l'auront joué. [%cal Ga4a3,Ga3c5] }
+  12... c5
+  13. Qa3 { Cloue le pion c5 sur la dame e7 : les pions noirs du centre deviennent des cibles. [%cal Ga3e7] [%csl Rc5] } )
+7. Rc1 { La tour vise la colonne c, qui s'ouvrira après ...c6 et ...dxc4. [%cal Gc1c7] }
+7... c6
+8. Bd3 { Développe le fou ; si ...dxc4, il reprendra le pion. [%cal Gd3c4] }
+8... dxc4
+9. Bxc4
+9... Nd5
+10. Bxe7 { ...Nd5 a démasqué le fou e7 contre g5 : les Blancs échangent les fous. [%cal Re7g5] }
+10... Qxe7
+11. O-O
+11... Nxc3
+12. Rxc3 { Reprendre de la tour garde des pions sains et une tour active. [%cal Gc3c6] }
+*

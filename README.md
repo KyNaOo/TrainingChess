@@ -133,7 +133,7 @@ Les tests suivent ce découpage : la plupart sont des tests unitaires Vitest (do
 
 Chaque ouverture vit dans `content/openings/<id>/` : `meta.json` (métadonnées et résumé) et `lines.pgn` (une seule partie PGN, avec la ligne principale et les variantes). Aucun code à écrire : la carte du tableau de bord et la page `/openings/<id>` sont générées au build.
 
-Ouvertures disponibles, toutes en cours de relecture : la **Partie italienne** (Blancs, `content/openings/italian-game/`), la **Défense Caro-Kann** (Noirs, `content/openings/caro-kann/`) et le **Gambit Dame** (Blancs, `content/openings/queens-gambit/`). Elles servent aussi d'exemples. `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e.
+Ouvertures disponibles, toutes en cours de relecture : la **Partie italienne** (Blancs, `content/openings/italian-game/`), la **Défense Caro-Kann** (Noirs, `content/openings/caro-kann/`), le **Gambit Dame** (Blancs, `content/openings/queens-gambit/`) et la **Partie espagnole** (Blancs, `content/openings/ruy-lopez/`). Elles servent aussi d'exemples. `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e.
 
 ### 1. Choisir les lignes
 

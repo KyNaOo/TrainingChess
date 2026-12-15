@@ -1,0 +1,11 @@
+{
+  "id": "ruy-lopez",
+  "name": "Partie espagnole",
+  "eco": ["C62", "C67", "C82", "C89", "C95", "C99"],
+  "side": "white",
+  "level": "intermediate",
+  "popularity": 4,
+  "keyPosition": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "summary": "Le fou en b5 met la pression sur le cavalier c6, défenseur de e5. Les Blancs roquent vite, puis préparent la poussée d4 avec c3 pour dominer le centre.",
+  "reviewed": false
+}

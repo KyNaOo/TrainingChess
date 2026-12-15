@@ -1,0 +1,90 @@
+[Event "Partie espagnole"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. e4 { # Fermée, Tchigorine — Prend le centre et ouvre la route au fou f1. [%csl Ge4] }
+1... e5
+2. Nf3 { Développe le cavalier en attaquant e5. [%cal Gf3e5] }
+2... Nc6
+3. Bb5 { Met la pression sur le cavalier c6, qui défend e5. [%cal Gb5c6,Gf3e5] }
+3... a6
+( 3... Nf6 { # Berlinoise, 5.Re1 }
+  4. O-O { Laisse prendre e4 : le pion se regagne grâce à la colonne e. [%csl Ye4] }
+  4... Nxe4
+  5. Re1 { Attaque le cavalier e4 ; dès qu'il part, le pion e5 tombera. [%cal Ge1e4] }
+  5... Nd6
+  6. Nxe5 { Regagne le pion ; si ...Nxb5, Nxc6+ donne un échec à la découverte. [%cal Ge5c6,Ge1e8] }
+  6... Be7
+  7. Bf1 { Évite l'échange contre le cavalier d6, sans gêner la tour e1. [%cal Rd6b5] }
+  7... Nxe5
+  8. Rxe5
+  8... O-O
+  9. d4 { Prend de l'espace au centre et ouvre la route au fou c1. [%csl Gd4] }
+  9... Bf6
+  10. Re1 )
+( 3... d6 { # Steinitz, 3...d6 }
+  4. d4 { Ouvre le centre pendant que le cavalier c6 est cloué. [%cal Gd4e5,Gb5e8] }
+  4... Bd7
+  5. Nc3 { Développe et protège e4. [%cal Gc3e4] }
+  5... Nf6
+  6. O-O
+  6... Be7
+  7. Re1 { Tend un piège : 7...O-O? perd du matériel après 8.Bxc6 Bxc6 9.dxe5. [%cal Ge1e4] }
+  7... exd4
+  8. Nxd4 { Le cavalier se centralise : les Blancs ont plus d'espace. [%csl Gd4] }
+  8... O-O
+  9. Bxc6 { Si ...bxc6, les pions noirs de la colonne c sont doublés. [%csl Rc6] } )
+4. Ba4 { Garde la pression ; 4.Bxc6 dxc6 5.Nxe5 ne gagne pas de pion, à cause de ...Qd4. [%cal Ga4c6] }
+4... Nf6
+5. O-O { Le roi d'abord : si ...Nxe4, les Blancs regagneront le pion. [%csl Ye4] }
+5... Be7
+( 5... Nxe4 { # Ouverte, 5...Nxe4 }
+  6. d4 { Ouvre le centre tant que le roi noir n'a pas roqué. [%cal Gd4e5] }
+  6... b5
+  7. Bb3
+  7... d5
+  8. dxe5 { Regagne le pion ; en e5, il prive le cavalier noir de la case f6. [%cal Ge5f6] }
+  8... Be6
+  9. c3 { Offre la case c2 au fou et contrôle d4. [%cal Gb3c2,Gc3d4] }
+  9... Bc5
+  10. Nbd2 { Attaque le cavalier e4, la pièce noire la plus active. [%cal Gd2e4] }
+  10... O-O
+  11. Bc2 { Ajoute un attaquant contre le cavalier e4. [%cal Gc2e4,Gd2e4] } )
+6. Re1 { Protège e4 : Bxc6 suivi de Nxe5 menace maintenant de gagner un pion. [%cal Ge1e4,Ga4c6] }
+6... b5
+7. Bb3
+7... d6
+( 7... O-O { # Attaque Marshall }
+  8. c3 { Prépare d4 et offre au fou la case c2. [%cal Gc3d4,Gb3c2] }
+  8... d5
+  9. exd5 { Accepte le défi : les Noirs vont donner un pion pour attaquer le roi. [%cal Ge4d5] }
+  9... Nxd5
+  10. Nxe5 { Prend le pion offert ; il faudra ensuite défendre avec précision. [%cal Ge1e5] }
+  10... Nxe5
+  11. Rxe5
+  11... c6
+  12. d4 { Protège la tour e5 et ouvre la route au fou c1. [%cal Gd4e5] }
+  12... Bd6
+  13. Re1 { Le fou d6 attaquait la tour : elle revient près de son roi. [%cal Rd6e5] }
+  13... Qh4
+  14. g3 { Pare ...Qxh2+ en attaquant la dame, au prix de cases faibles en f3 et h3. [%cal Rh4h2] [%csl Yf3,Yh3] } )
+8. c3 { Prépare d4 et offre au fou la case c2. [%cal Gc3d4,Gb3c2] }
+8... O-O
+9. h3 { Empêche ...Bg4, qui gênerait la poussée d4 en clouant le cavalier f3. [%csl Gg4] }
+9... Na5
+( 9... Nb8 { # Fermée, Breyer }
+  10. d4 { Le cavalier noir recule pour aller en d7 : les Blancs prennent le centre. [%csl Gd4,Ge4] }
+  10... Nbd7
+  11. Nbd2 { Soutient e4, que le fou noir attaquera depuis b7. [%cal Gd2e4] }
+  11... Bb7
+  12. Bc2 { Renforce e4 et libère le cavalier d2 de sa défense. [%cal Gc2e4] }
+  12... Re8
+  13. Nf1 { En route vers g3, d'où le cavalier visera f5. [%cal Gf1g3,Gg3f5] } )
+10. Bc2 { Garde ce bon fou, qui soutient e4. [%cal Gc2e4] }
+10... c5
+11. d4 { La poussée préparée par c3 et h3 : elle attaque e5 et c5. [%cal Gd4e5,Gd4c5] }
+11... Qc7
+12. Nbd2 { Le cavalier part vers f1, puis g3 ou e3. [%cal Gd2f1,Gf1g3] }
+12... cxd4
+13. cxd4 { Reprend en gardant deux pions côte à côte au centre. [%csl Gd4,Ge4] }
+*

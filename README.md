@@ -7,6 +7,8 @@ Site web gratuit et open source pour **apprendre une ouverture d'échecs en une 
 
 **▶ Site en ligne : https://kynaoo.github.io/TrainingChess/**
 
+![Démo : choix de la Partie italienne, Tuto avec une variante, entraînement avec une ligne ratée puis rejouée, bilan](docs/demo.gif)
+
 > 🚧 Projet en cours de construction : voir les [issues](https://github.com/KyNaOo/TrainingChess/issues) et les milestones pour la feuille de route. Le contenu rédigé avec l'aide d'une IA affiche le badge « Contenu en cours de relecture » tant qu'un joueur compétent ne l'a pas relu.
 
 ## Le parcours
@@ -98,7 +100,7 @@ Le produit tient dans le navigateur : le contenu est connu au build, la session 
 
 ### Un contenu en PGN, validé au build
 
-Les lignes sont écrites en PGN, au format des études Lichess : on peut les rédiger et les vérifier dans une étude Lichess, puis exporter le fichier. Les commentaires portent les explications, `[%cal]` les flèches, `[%csl]` les cases surlignées, et `{ # Nom }` nomme une variante.
+Les lignes sont écrites en PGN, au format des études Lichess : on peut les rédiger et les vérifier dans une étude Lichess, puis exporter le fichier. Les commentaires portent les explications, `[%cal]` les flèches, `[%csl]` les cases surlignées, et `{ # Nom }` nomme une variante. Le guide [Ajouter une ouverture](#ajouter-une-ouverture) détaille le format.
 
 Le contenu est la valeur du site : un coup faux est un bug bloquant. `pnpm content:build` **rejoue chaque coup** avec chessops et fait échouer le build (et donc la CI) avec un message précis (ouverture, ligne, numéro de coup) si :
 
@@ -127,16 +129,111 @@ Les tests suivent ce découpage : la plupart sont des tests unitaires Vitest (do
 
 [chessops](https://github.com/niklasf/chessops) gère les règles, SAN/UCI et le parsing PGN avec variantes et commentaires. [chessground](https://github.com/lichess-org/chessground) est l'échiquier de Lichess : léger, tactile, avec flèches et cases surlignées. Les deux sont faits pour fonctionner ensemble, ce qui évite d'écrire des règles d'échecs.
 
-## Contenu
+## Ajouter une ouverture
 
-Chaque ouverture vit dans `content/openings/<id>/` :
+Chaque ouverture vit dans `content/openings/<id>/` : `meta.json` (métadonnées et résumé) et `lines.pgn` (une seule partie PGN, avec la ligne principale et les variantes). Aucun code à écrire : la carte du tableau de bord et la page `/openings/<id>` sont générées au build.
 
-- `meta.json` : identifiant, nom, codes ECO, camp joué, niveau, rang de popularité, position caractéristique (`keyPosition`, pour la miniature du tableau de bord), résumé, et `reviewed` ;
-- `lines.pgn` : une seule partie PGN avec la ligne principale et les variantes. Chaque feuille de l'arbre devient une ligne à apprendre et à s'entraîner.
+Ouvertures disponibles, toutes en cours de relecture : la **Partie italienne** (Blancs, `content/openings/italian-game/`), la **Défense Caro-Kann** (Noirs, `content/openings/caro-kann/`) et le **Gambit Dame** (Blancs, `content/openings/queens-gambit/`). Elles servent aussi d'exemples. `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e.
 
-Les commentaires sont originaux, en français, en une phrase courte orientée « pourquoi ». `reviewed` ne passe à `true` qu'après relecture par un joueur compétent.
+### 1. Choisir les lignes
 
-Ouvertures disponibles, toutes en cours de relecture : la **Partie italienne** (Blancs, `content/openings/italian-game/`), la **Défense Caro-Kann** (Noirs, `content/openings/caro-kann/`) et le **Gambit Dame** (Blancs, `content/openings/queens-gambit/`). `content/openings/test-opening/` est une ouverture minimale, aux lignes courtes, sur laquelle s'appuient les tests e2e. Les exemples valides et invalides des tests du script sont dans `scripts/__fixtures__/`.
+- **3 à 8 lignes**, de **6 à 14 coups du joueur** chacune. Chaque feuille de l'arbre PGN est une ligne à apprendre.
+- **Un seul coup du joueur par position** : sinon l'entraînement serait ambigu. L'adversaire, lui, peut avoir plusieurs réponses, et c'est ce qui crée les variantes.
+- Uniquement de la théorie établie et courante. Si un coup adverse est une erreur (piège), le commentaire le dit.
+
+### 2. Rédiger dans une étude Lichess
+
+1. Créer une [étude Lichess](https://lichess.org/study) avec **un seul chapitre**, depuis la position initiale (pas de position personnalisée).
+2. Jouer la ligne principale, puis revenir en arrière et jouer les autres réponses adverses : Lichess crée les variantes.
+3. Commenter les coups et dessiner les flèches (clic droit et glisser) et les cases (clic droit). Vert par défaut, rouge avec Maj, bleu avec Alt, jaune avec Maj + Alt.
+
+On peut aussi écrire le PGN à la main dans un éditeur de texte : le format est le même.
+
+| Dans le PGN | Effet sur le site |
+|---|---|
+| `{ Attaque le pion e5. }` | Explication du coup, dans le panneau |
+| `{ # Slave, 4...dxc4 }` | Nomme la ligne, sans explication |
+| `{ # Slave, 4...dxc4 — Les Noirs prennent c4. }` | Nomme la ligne **et** explique le coup |
+| `[%cal Gf3e5,Rf6e4]` | Flèches f3→e5 (verte) et f6→e4 (rouge) |
+| `[%csl Gd4,Yd5]` | Cases surlignées d4 (verte) et d5 (jaune) |
+
+Couleurs : `G` vert, `R` rouge, `Y` jaune, `B` bleu. Lichess écrit `[%cal]` et `[%csl]` tout seul quand on dessine.
+
+**Nommer les lignes** : mettre un `#` sur le premier coup de la ligne principale, puis sur le premier coup de chaque variante. Une variante sans nom hérite de celui de la ligne dont elle part, et le build refuse les doublons. Le nom s'arrête au premier tiret entouré d'espaces ou tiret long.
+
+```
+1. e4 { # Giuoco Piano — Le pion prend le centre et libère la dame et le fou f1. [%csl Ge4] }
+1... e5
+2. Nf3 { Le cavalier se développe en attaquant le pion e5. [%cal Gf3e5] }
+2... Nc6
+3. Bc4 { Le fou vise f7, la case que seul le roi noir protège. [%cal Gc4f7] }
+3... Bc5
+( 3... Nf6 { # Deux cavaliers } 4. d3 { Les Blancs protègent e4 calmement. } )
+4. c3
+```
+
+### 3. Écrire les explications
+
+- En français, **une phrase courte**, 100 caractères au plus.
+- Dire **pourquoi** (idée, plan, menace) plutôt que quoi : « Empêche ...b5, qui défendrait le pion c4 », pas « Le pion va en a4 ».
+- Pas de commentaire sur les coups évidents (roque, repli forcé) ni sur les coups adverses, sauf pour nommer une variante ou signaler un piège.
+- Textes **originaux** : ne rien copier d'un livre, d'un cours ou d'un autre site.
+
+### 4. Exporter le PGN et créer les fichiers
+
+Dans l'onglet de partage de l'étude, télécharger le PGN **du chapitre** (avec commentaires et variantes) et l'enregistrer sous `content/openings/<id>/lines.pgn`. Les en-têtes ajoutés par Lichess ne gênent pas.
+
+Créer ensuite `content/openings/<id>/meta.json` :
+
+```json
+{
+  "id": "italian-game",
+  "name": "Partie italienne",
+  "eco": ["C50", "C53", "C54"],
+  "side": "white",
+  "level": "beginner",
+  "popularity": 1,
+  "keyPosition": "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+  "summary": "Une ou deux phrases d'accroche (200 caractères au plus).",
+  "reviewed": false
+}
+```
+
+| Champ | Valeur |
+|---|---|
+| `id` | En kebab-case, identique au nom du dossier ; c'est aussi l'adresse de la page |
+| `eco` | Au moins un code ECO, de `A00` à `E99` |
+| `side` | Camp joué par l'utilisateur : `white` ou `black` |
+| `level` | `beginner`, `intermediate` ou `advanced` |
+| `popularity` | Rang sur le tableau de bord (1 = première), différent pour chaque ouverture |
+| `keyPosition` | FEN de la position caractéristique, atteinte dans la **ligne principale** ; à copier sous l'échiquier de Lichess |
+| `summary` | Résumé affiché en haut du panneau |
+| `reviewed` | Toujours `false` à la création (voir l'étape 6) |
+
+### 5. Valider et essayer
+
+```bash
+pnpm content:build   # rejoue chaque coup et vérifie les règles ci-dessus
+pnpm dev             # puis http://localhost:3000/openings/<id>
+```
+
+En cas de problème, le message indique l'ouverture et, pour un coup, la ligne et son numéro :
+
+| Message | Correction |
+|---|---|
+| `ligne 2, coup 7. Qh7 : coup illégal.` | Corriger le coup, ou le coup précédent, dans cette ligne |
+| `plusieurs coups du joueur au même nœud (d4, d3)` | Garder un seul des deux coups |
+| `nom de ligne en double` | Ajouter un `{ # Nom }` au premier coup de la variante |
+| `lines.pgn doit contenir exactement une partie` | Exporter le chapitre, pas toute l'étude |
+| `keyPosition n'est pas atteinte dans la ligne principale` | Copier la FEN d'une position de la ligne principale |
+
+Dans le navigateur, parcourir chaque variante en **Tuto**, puis finir une session d'entraînement. Avant d'ouvrir la pull request : `pnpm lint && pnpm typecheck && pnpm test && pnpm content:build`. Penser à ajouter l'ouverture à la liste en haut de cette section.
+
+### 6. Faire relire
+
+Le build garantit que les coups sont légaux, pas qu'ils sont bons ni que les explications sont justes. Tant que `reviewed` vaut `false`, le site affiche le badge « Contenu en cours de relecture ».
+
+Un joueur compétent relit chaque ligne et chaque explication, puis passe `reviewed` à `true`. Cette relecture est toujours **humaine** : un contenu rédigé par une IA reste à `false` jusque-là.
 
 ## Déploiement
 

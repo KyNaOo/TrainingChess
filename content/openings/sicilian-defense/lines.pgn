@@ -1,0 +1,149 @@
+[Event "Défense sicilienne"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. e4 { # Najdorf, 6.Be3 }
+1... c5 { Contrôle d4 avec un pion de l'aile, sans symétrie avec les Blancs. [%cal Gc5d4] [%csl Gd4] }
+2. Nf3
+( 2. c3 { # Alapin }
+  2... Nf6 { Attaque e4 : le pion c3 prive le cavalier b1 de sa case naturelle. [%cal Gf6e4] [%csl Rc3] }
+  3. e5
+  3... Nd5 { Bien centralisé : avec un pion en c3, pas de Nc3 pour le déranger. [%csl Gd5] }
+  4. d4
+  4... cxd4 { Échange un pion de l'aile contre un pion du centre. }
+  5. Nf3
+  5... Nc6 { Développe en visant d4 et e5. [%cal Gc6d4,Gc6e5] }
+  6. cxd4
+  6... d6 { Attaque e5, la pointe du centre blanc. [%cal Gd6e5] [%csl Re5] }
+  7. Bc4
+  7... Nb6 { Échappe au fou c4 et l'attaque à son tour. [%cal Gb6c4] }
+  8. Bb5
+  8... dxe5 { Ouvre la colonne d : le pion d4 devient une cible. [%csl Rd4] }
+  9. Nxe5
+  9... Bd7 { Protège c6, attaqué deux fois, et supprime le clouage. [%cal Gd7c6] }
+  10. Nxd7
+  10... Qxd7
+  11. Nc3
+  11... e6 { Bloque le pion isolé d4 et ouvre la route au fou f8. [%csl Rd4,Gd5] }
+  12. O-O
+  12... Be7
+  13. Qg4
+  13... O-O { Défend g7, que la dame blanche attaque. [%cal Rg4g7] [%csl Gg7] } )
+( 2. Nc3 { # Sicilienne fermée }
+  2... Nc6 { Renforce le contrôle de d4. [%cal Gc6d4] [%csl Gd4] }
+  3. g3
+  3... g6 { Prépare le fou en g7, d'où il visera d4. [%cal Gf8g7,Gg7d4] }
+  4. Bg2
+  4... Bg7
+  5. d3
+  5... d6
+  6. f4
+  6... e6 { Laisse e7 au cavalier g8, sans boucher la diagonale du fou g7. [%cal Gg8e7] }
+  7. Nf3
+  7... Nge7 { Garde la diagonale du fou g7 ouverte et surveille f5. [%cal Ge7f5] }
+  8. O-O
+  8... O-O
+  9. Be3
+  9... Nd4 { Occupe d4 avant que les Blancs y poussent leur pion. [%csl Gd4] }
+  10. e5
+  10... Nef5 { Attaque le fou e3 et soutient le cavalier d4. [%cal Gf5e3,Gf5d4] } )
+( 2. d4 { # Gambit Morra }
+  2... cxd4
+  3. c3
+  3... dxc3 { Accepte le pion : les Blancs auront de l'activité, à nous de tenir. }
+  4. Nxc3
+  4... Nc6
+  5. Nf3
+  5... d6 { Freine la poussée e5. [%cal Gd6e5] [%csl Ge5] }
+  6. Bc4
+  6... e6 { Ferme la diagonale du fou c4, qui visait f7. [%cal Rc4f7] }
+  7. O-O
+  7... Nf6
+  8. Qe2
+  8... Be7
+  9. Rd1
+  9... e5 { Bloque la poussée e5, menaçante car la tour d1 cloue le pion d6. [%cal Rd1d8] [%csl Ge5] }
+  10. Be3
+  10... O-O
+  11. Rac1
+  11... Be6 { S'oppose au fou c4, la pièce blanche la plus active. [%cal Ge6c4] } )
+2... d6 { Contrôle e5 et ouvre la route au fou c8. [%cal Gd6e5] }
+3. d4
+( 3. Bb5+ { # Variante de Moscou }
+  3... Bd7 { Pare l'échec en proposant l'échange des fous. [%cal Gd7b5] }
+  4. Bxd7+
+  4... Qxd7 { Reprend de la dame pour laisser c6 au cavalier b8. [%cal Gb8c6] }
+  5. O-O
+  5... Nc6
+  6. c3
+  6... Nf6 { Développe en attaquant e4. [%cal Gf6e4] }
+  7. Re1
+  7... e6 { Prépare ...d5 pour répondre au centre blanc. [%cal Gd6d5] }
+  8. d4
+  8... cxd4
+  9. cxd4
+  9... d5 { Conteste le centre avant que les Blancs ne poussent d5. [%cal Gd5e4] [%csl Gd5] }
+  10. e5
+  10... Ne4 { S'installe au centre, soutenu par le pion d5. [%cal Gd5e4] [%csl Ge4] }
+  11. Nbd2
+  11... Nxd2 { L'échange soulage les Noirs, qui ont moins d'espace. }
+  12. Bxd2
+  12... Be7 { Prépare le petit roque. } )
+3... cxd4 { Échange un pion de l'aile contre un pion central et ouvre la colonne c. }
+4. Nxd4
+4... Nf6 { Attaque e4 et invite Nc3, qui bloque le pion c2. [%cal Gf6e4] }
+5. Nc3
+5... a6 { Interdit b5 aux pièces blanches et prépare ...b5. [%cal Gb7b5] [%csl Gb5] }
+6. Be3
+( 6. Be2 { # Najdorf, 6.Be2 }
+  6... e5 { Chasse le cavalier d4 et gagne du terrain au centre. [%cal Ge5d4] }
+  7. Nb3
+  7... Be7
+  8. O-O
+  8... O-O
+  9. Be3
+  9... Be6 { Surveille d5, la case que ...e5 a affaiblie. [%cal Ge6d5] [%csl Yd5] }
+  10. Qd3
+  10... Nbd7 { Soutient f6 et laisse la colonne c libre pour une tour. [%cal Gd7f6] }
+  11. Nd5
+  11... Bxd5 { Élimine le cavalier d5, trop fort au centre. [%csl Rd5] }
+  12. exd5
+  12... Ne8 { Libère le pion f et ouvre g5 au fou e7. [%cal Gf7f5,Ge7g5] }
+  13. a4
+  13... Bg5 { Propose d'échanger ce fou, gêné par ses pions d6 et e5. [%cal Gg5e3] } )
+( 6. Bg5 { # Najdorf, 6.Bg5 }
+  6... e6 { Si Bxf6, la dame pourra reprendre sans doubler les pions. [%cal Gd8f6] }
+  7. f4
+  7... Be7 { Met fin au clouage du cavalier f6. [%cal Rg5d8] }
+  8. Qf3
+  8... Qc7 { La dame occupe la colonne c et surveille c4. [%cal Gc7c4] }
+  9. O-O-O
+  9... Nbd7 { Soutient le cavalier f6 et contrôle e5. [%cal Gd7f6,Gd7e5] }
+  10. g4
+  10... b5 { Lance l'attaque contre le grand roque ; ...b4 chassera le cavalier c3. [%cal Gb5b4] }
+  11. Bxf6
+  11... Nxf6 { Reprend du cavalier pour garder l'œil sur e4. [%cal Gf6e4] }
+  12. g5
+  12... Nd7
+  13. f5
+  13... Bxg5+ { Prend un pion avec échec : les Blancs doivent bouger leur roi. [%cal Gg5c1] }
+  14. Kb1
+  14... Ne5 { Attaque la dame depuis e5, une case solide grâce au pion d6. [%cal Ge5f3] [%csl Ge5] } )
+6... e5 { Chasse le cavalier d4 et gagne du terrain au centre. [%cal Ge5d4] }
+7. Nb3
+7... Be6 { Surveille d5, la case que ...e5 a affaiblie. [%cal Ge6d5] [%csl Yd5] }
+8. f3
+8... Be7
+9. Qd2
+9... O-O
+10. O-O-O
+10... Nbd7 { Laisse la colonne c libre pour une tour face au roi blanc. [%cal Ga8c8] }
+11. g4
+11... b5 { Roques opposés : chacun pousse ses pions contre le roi adverse. [%cal Gb5b4] }
+12. g5
+12... b4 { Plutôt que de fuir, attaque à son tour le cavalier c3. [%cal Gb4c3] }
+13. Ne2
+13... Ne8 { Recule en protégeant d6 ; il pourra revenir par c7. [%cal Ge8d6,Ge8c7] }
+14. f4
+14... a5 { Menace ...a4, qui chasserait le cavalier b3. [%cal Ga5a4,Ra4b3] }
+*

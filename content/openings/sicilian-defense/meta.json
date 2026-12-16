@@ -1,0 +1,11 @@
+{
+  "id": "sicilian-defense",
+  "name": "Défense sicilienne",
+  "eco": ["B21", "B22", "B25", "B52", "B90", "B92", "B99"],
+  "side": "black",
+  "level": "intermediate",
+  "popularity": 5,
+  "keyPosition": "rnbqkb1r/1p2pppp/p2p1n2/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+  "summary": "Les Noirs répondent à e4 par c5 pour créer un jeu déséquilibré. Dans la Najdorf, a6 prépare b5 et le contre-jeu à l'aile dame, souvent contre un grand roque.",
+  "reviewed": false
+}

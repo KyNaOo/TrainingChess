@@ -1,0 +1,143 @@
+[Event "Défense française"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. e4 { # Steinitz }
+1... e6 { Prépare ...d5 avec un soutien solide, quitte à enfermer le fou c8. [%cal Gd7d5] }
+2. d4
+( 2. d3 { # Attaque est-indienne }
+  2... d5 { Prend sa part du centre et attaque e4. [%cal Gd5e4] }
+  3. Nd2
+  3... Nf6 { Développe en ajoutant de la pression sur e4. [%cal Gf6e4] }
+  4. Ngf3
+  4... c5 { Gagne de l'espace à l'aile dame, où les Noirs joueront. [%cal Gc5d4] }
+  5. g3
+  5... Nc6 { Surveille e5, où les Blancs veulent avancer leur pion. [%cal Gc6e5] [%csl Ge5] }
+  6. Bg2
+  6... Be7
+  7. O-O
+  7... O-O
+  8. Re1
+  8... b5 { Lance les pions à l'aile dame : les Blancs attaqueront de l'autre côté. [%cal Gb5b4] }
+  9. e5
+  9... Nd7 { Quitte f6 en gardant e5 sous pression. [%cal Gd7e5] [%csl Re5] }
+  10. Nf1
+  10... a5 { Soutient l'avance ...b4 et gagne encore du terrain. [%cal Gb5b4] }
+  11. h4
+  11... b4 { Vise ...a4 et ...a3 pour ouvrir l'aile dame avant l'attaque blanche. [%cal Ga5a4,Ga4a3] } )
+2... d5 { Attaque e4 : les Blancs doivent l'avancer, l'échanger ou le défendre. [%cal Gd5e4] [%csl Re4] }
+3. Nc3
+( 3. Nd2 { # Tarrasch }
+  3... Nf6 { Attaque e4 et provoque l'avance e5. [%cal Gf6e4] [%csl Re4] }
+  4. e5
+  4... Nfd7 { Se replie pour laisser passer ...c5 contre d4. [%cal Gc7c5] [%csl Rd4] }
+  5. Bd3
+  5... c5 { Attaque d4, la base de la chaîne de pions blanche. [%cal Gc5d4] [%csl Rd4] }
+  6. c3
+  6... Nc6 { Ajoute un attaquant sur d4. [%cal Gc6d4] }
+  7. Ne2
+  7... cxd4 { Fixe le pion d4, qui restera une cible. [%csl Rd4] }
+  8. cxd4
+  8... f6 { Après la base d4, attaque la pointe e5 de la chaîne. [%cal Gf6e5] [%csl Re5] }
+  9. exf6
+  9... Nxf6 { Le cavalier retrouve f6 et le centre blanc a perdu sa pointe. [%csl Gf6] }
+  10. Nf3
+  10... Bd6 { Contrôle e5 pour aider la poussée ...e5, qui libérerait le fou c8. [%cal Gd6e5,Ge6e5] }
+  11. O-O
+  11... Qc7 { Empêche Bf4, qui échangerait le bon fou noir. [%cal Gc7f4] [%csl Gf4] }
+  12. Bg5
+  12... O-O { Met le roi à l'abri et place la tour sur la colonne f semi-ouverte. [%csl Gf8] } )
+( 3. e5 { # Avance, 6.a3 }
+  3... c5 { Attaque d4, la base de la chaîne de pions blanche. [%cal Gc5d4] [%csl Rd4] }
+  4. c3
+  4... Nc6 { Ajoute un attaquant sur d4. [%cal Gc6d4] }
+  5. Nf3
+  5... Qb6 { Vise à la fois d4 et b2. [%cal Gb6d4,Gb6b2] [%csl Rd4,Rb2] }
+  6. a3
+  ( 6. Be2 { # Avance, 6.Be2 }
+    6... cxd4 { Fixe le pion d4, qui restera une cible. [%csl Rd4] }
+    7. cxd4
+    7... Nh6 { Va en f5 pour attaquer d4 une fois de plus. [%cal Gh6f5,Gf5d4] }
+    8. Nc3
+    8... Nf5 { Troisième attaquant sur d4, avec la dame et le cavalier c6. [%cal Gf5d4,Gc6d4,Gb6d4] }
+    9. Na4
+    9... Qa5+ { Sauve la dame attaquée en donnant échec. [%cal Ga5e1] }
+    10. Bd2
+    10... Bb4 { Développe en s'opposant au fou d2. [%cal Gb4d2] }
+    11. Bc3
+    11... b5 { Attaque le cavalier a4, mal placé au bord. [%cal Gb5a4] [%csl Ra4] }
+    12. a3
+    12... Bxc3+ { Échange avec échec : si bxc3, le cavalier a4 tombe. [%cal Gc3e1,Gb5a4] }
+    13. Nxc3
+    13... b4 { Chasse le cavalier c3 et prend de l'espace à l'aile dame. [%cal Gb4c3] } )
+  ( 6. Bd3 { # Avance, gambit Milner-Barry }
+    6... cxd4
+    7. cxd4
+    7... Bd7 { Prendre d4 tout de suite perdrait la dame, à cause de Bb5+. [%cal Rd3b5] [%csl Gb5] }
+    8. O-O
+    8... Nxd4 { Le fou d7 garde b5 : le pion d4 peut être pris. [%cal Gd7b5] }
+    9. Nxd4
+    9... Qxd4 { Un pion de plus : les Blancs comptent sur leur avance de développement. }
+    10. Nc3
+    10... a6 { Interdit Nb5, qui attaquerait la dame et viserait c7. [%cal Rc3b5] [%csl Gb5] }
+    11. Qe2
+    11... Ne7 { Rattrape le retard de développement ; c6 ou g6 attend le cavalier. [%cal Ge7c6,Ge7g6] } )
+  6... c4 { Freine b4 et fait de b3 une case faible. [%csl Gb3] }
+  7. Nbd2
+  7... Na5 { Renforce le contrôle de b3 pour bloquer l'aile dame. [%cal Ga5b3] [%csl Gb3] }
+  8. Be2
+  8... Bd7 { Le fou c8 trouve un rôle : il surveille a4 et b5. [%cal Gd7a4] }
+  9. O-O
+  9... Ne7 { Termine le développement des cavaliers ; c6 ou g6 l'attend. [%cal Ge7c6,Ge7g6] } )
+( 3. exd5 { # Échange }
+  3... exd5 { La structure est symétrique, mais le fou c8 est libéré. [%cal Gc8g4] }
+  4. Nf3
+  4... Nf6
+  5. Bd3
+  5... Bd6 { Place le fou sur sa diagonale la plus active, vers h2. [%cal Gd6h2] }
+  6. O-O
+  6... O-O
+  7. Bg5
+  7... Bg4 { Répond au clouage par le même clouage. [%cal Gg4d1] }
+  8. Nbd2
+  8... Nbd7 { Soutient f6 : si Bxf6, un cavalier pourra reprendre. [%cal Gd7f6] }
+  9. c3
+  9... c6 { Consolide d5 et ouvre c7 à la dame. [%cal Gd8c7] [%csl Gd5] }
+  10. Qc2
+  10... Qc7 { Sort du clouage et vise h2 avec le fou d6. [%cal Gc7h2] } )
+3... Nf6 { Attaque e4 et provoque l'avance e5. [%cal Gf6e4] [%csl Re4] }
+4. e5
+( 4. Bg5 { # Classique, 4.Bg5 }
+  4... Be7 { Met fin au clouage du cavalier f6. [%cal Rg5d8] }
+  5. e5
+  5... Nfd7 { Se replie en proposant l'échange des fous. [%cal Ge7g5] }
+  6. Bxe7
+  6... Qxe7
+  7. f4
+  7... O-O
+  8. Nf3
+  8... c5 { Attaque d4, la base de la chaîne de pions blanche. [%cal Gc5d4] [%csl Rd4] }
+  9. Qd2
+  9... Nc6 { Ajoute un attaquant sur d4. [%cal Gc6d4] }
+  10. dxc5
+  10... Nxc5 { Reprend du cavalier, qui surveille e4 et d3. [%cal Gc5e4,Gc5d3] }
+  11. O-O-O
+  11... a6 { Interdit Nb5 et prépare ...b5 contre le grand roque. [%cal Gb7b5] [%csl Gb5] } )
+4... Nfd7 { Se replie pour laisser passer ...c5 contre d4. [%cal Gc7c5] [%csl Rd4] }
+5. f4
+5... c5 { Attaque d4, la base de la chaîne de pions blanche. [%cal Gc5d4] [%csl Rd4] }
+6. Nf3
+6... Nc6 { Ajoute un attaquant sur d4. [%cal Gc6d4] }
+7. Be3
+7... cxd4 { Ouvre la diagonale du fou f8 vers c5. [%cal Gf8c5] }
+8. Nxd4
+8... Bc5 { Développe en attaquant le cavalier d4. [%cal Gc5d4] }
+9. Qd2
+9... O-O
+10. O-O-O
+10... a6 { Prépare ...b5 pour attaquer le grand roque blanc. [%cal Gb7b5] }
+11. h4
+11... Nxd4 { Échange une pièce centrale et laisse le champ libre à ...b5. [%cal Gb7b5] }
+12. Bxd4
+12... b5 { Menace ...b4, qui chasserait le cavalier c3. [%cal Gb5b4,Rb4c3] }
+*

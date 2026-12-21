@@ -1,0 +1,90 @@
+[Event "Système de Londres"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. d4 { # Classique, plan Ne5 et f4 }
+1... d5
+( 1... Nf6 { # Est-indienne }
+  2. Bf4 { Même plan contre tout : le fou sort avant e3, qui l'aurait enfermé. [%cal Gc1f4] }
+  2... g6
+  ( 2... c5 { # Carlsbad inversé }
+    3. e3 { Soutient d4 : si ...cxd4, exd4 garde un pion au centre. [%csl Gd4] }
+    3... cxd4
+    4. exd4
+    4... d5
+    5. c3 { La chaîne c3-d4 est solide et la diagonale du fou f1 reste ouverte. [%csl Gc3,Gd4] }
+    5... Nc6
+    6. Nd2
+    6... Bf5
+    7. Ngf3
+    7... e6
+    8. Qb3 { Attaque b7, que le fou f5 a laissé sans défense. [%cal Gb3b7] [%csl Rb7] }
+    8... Qc8
+    9. Nh4 { Chasse le fou f5 pour obtenir la paire de fous. [%cal Gh4f5] }
+    9... Bg6
+    10. Nxg6
+    10... hxg6
+    11. Bd3 { Les deux fous sont actifs ; celui-ci vise le pion g6. [%cal Gd3g6] } )
+  3. e3
+  3... Bg7
+  4. Nf3
+  4... O-O
+  5. Be2 { Plus souple que Bd3 : face au fianchetto, viser h7 n'apporte rien. [%cal Gf1e2] }
+  5... d6
+  6. h3 { Empêche ...Bg4 et offre la case h2 au fou si ...Nh5 l'attaque. [%cal Gf4h2] [%csl Gg4] }
+  6... c5
+  7. c3 { La chaîne c3-d4-e3 tient bon face à ...c5. [%csl Gc3,Gd4,Ge3] }
+  7... b6
+  8. O-O
+  8... Bb7
+  9. Nbd2 { Le cavalier surveille e4, la case que vise le fou b7. [%cal Gd2e4] }
+  9... Nbd7
+  10. a4 { Menace a5 pour ouvrir la colonne a contre le pion b6. [%cal Ga4a5] [%csl Rb6] } )
+2. Bf4 { Le fou sort avant e3, qui l'aurait enfermé derrière les pions. [%cal Gc1f4] }
+2... Nf6
+3. e3 { Soutient d4 et ouvre la diagonale du fou f1. [%cal Gf1d3] }
+3... e6
+( 3... c5 { # Attaque de b2, 4...Qb6 }
+  4. c3 { Renforce d4 face à ...c5 ; la dame pourra sortir en b3. [%cal Gd1b3] }
+  4... Qb6
+  5. Qb3 { Défend b2 ; après ...Qxb3, axb3 ouvrirait la colonne a aux Blancs. [%cal Gb3b6] }
+  5... c4
+  6. Qc2 { Recule en gardant e4 : cette poussée attaquera la chaîne c4-d5. [%cal Ge3e4] }
+  6... g6
+  7. Nd2 { Soutient la future poussée e4. [%cal Gd2e4] }
+  7... Bf5
+  8. Qc1 { Esquive le fou f5 tout en gardant b2, toujours visé par la dame b6. [%cal Rb6b2] }
+  8... Nc6
+  9. Ngf3
+  9... Bg7
+  10. Be2 { Le roque suit ; b3 attaquera ensuite c4, la pointe de la chaîne noire. [%cal Gb2b3] [%csl Rc4] } )
+( 3... Bf5 { # Symétrique, 3...Bf5 }
+  4. c4 { Attaque d5 ; le fou f5 ne défend plus b7, cible de la dame. [%cal Gc4d5,Gd1b3] }
+  4... c6
+  5. Nc3
+  5... e6
+  6. Qb3 { Attaque b7, laissé sans défense par la sortie du fou f5. [%cal Gb3b7] [%csl Rb7] }
+  6... Qb6
+  7. c5 { Gagne un temps sur la dame et de l'espace à l'aile dame. [%cal Gc5b6] }
+  7... Qxb3
+  8. axb3 { Ouvre la colonne a à la tour a1. [%cal Ga1a7] }
+  8... Nbd7
+  9. b4 { Prépare b5 pour ouvrir l'aile dame, où les Blancs ont plus d'espace. [%cal Gb4b5] } )
+4. Nf3
+4... c5
+5. c3 { Renforce d4 : si ...cxd4, exd4 garde un pion au centre. [%csl Gd4] }
+5... Nc6
+6. Nbd2 { Sur d2, le cavalier laisse c3 au pion et surveille e4. [%cal Gd2e4] }
+6... Bd6
+7. Bg3 { Évite l'échange en f4 ; si ...Bxg3, hxg3 ouvre la colonne h aux Blancs. [%cal Gg3d6] }
+7... O-O
+8. Bd3 { Le fou vise h7, point faible du roque noir. [%cal Gd3h7] }
+8... b6
+9. Ne5 { Le cavalier s'installe en e5 ; f4 viendra le soutenir. [%cal Gf2f4] [%csl Ge5] }
+9... Bb7
+10. f4 { Structure « Stonewall » : e5 est solide et l'attaque vise l'aile roi. [%csl Gd4,Ge5,Gf4] }
+10... Ne7
+11. Qf3 { La dame rejoint l'attaque ; g4 viendra chasser le cavalier f6. [%cal Gg2g4,Gg4g5] }
+11... Nf5
+12. Bf2 { Esquive le cavalier f5 : les Blancs gardent leur fou de cases noires. }
+*

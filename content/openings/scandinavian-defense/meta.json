@@ -1,0 +1,11 @@
+{
+  "id": "scandinavian-defense",
+  "name": "Défense scandinave",
+  "eco": ["B01"],
+  "side": "black",
+  "level": "beginner",
+  "popularity": 8,
+  "keyPosition": "rnb1kbnr/ppp1pppp/8/q7/8/2N5/PPPP1PPP/R1BQKBNR w KQkq - 2 4",
+  "summary": "Les Noirs attaquent e4 dès le premier coup et reprennent de la dame. Une fois la dame à l'abri en a5, le plan est simple : ...Nf6, ...c6, ...Bf5 et ...e6.",
+  "reviewed": false
+}

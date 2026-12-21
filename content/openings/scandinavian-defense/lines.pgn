@@ -1,0 +1,61 @@
+[Event "Défense scandinave"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. e4 { # Classique, 8.Qe2 }
+1... d5 { Attaque e4 tout de suite : les Blancs n'ont pas le temps de bâtir un centre. [%cal Gd5e4] }
+2. exd5
+2... Qxd5 { Reprend le pion ; la dame sort tôt, mais elle trouvera une bonne case. }
+3. Nc3
+( 3. Nf3 { # 3.Nf3, grand roque }
+  3... Bg4 { Cloue le cavalier f3, qui devra soutenir le pion d4. [%cal Gg4d1] }
+  4. Be2
+  4... Nc6 { Vise déjà la case d4, avant même que le pion y arrive. [%cal Gc6d4] }
+  5. d4
+  5... O-O-O { Le grand roque place la tour face au pion d4 et à la dame d1. [%cal Gd8d1] }
+  6. Be3
+  6... e5 { Attaque d4 une fois de plus pour ouvrir le centre. [%cal Ge5d4] }
+  7. c4
+  7... Qa5+ { Chassée par c4, la dame se replace avec échec. [%cal Ga5e1] }
+  8. Bd2
+  8... Bb4 { Riposte sur le fou d2, qui pare l'échec : la dame reste active. [%cal Gb4d2] }
+  9. d5
+  9... Bxf3 { Élimine le cavalier qui gardait d4, la case visée par le cavalier c6. [%cal Gc6d4] }
+  10. Bxf3
+  10... Nd4 { Le cavalier s'installe en d4 : aucun pion blanc ne peut plus l'en chasser. [%csl Gd4] } )
+3... Qa5 { Recule avant d'être chassée : en a5, elle reste hors d'atteinte et vise le cavalier c3. [%cal Ga5c3] }
+4. d4
+( 4. Bc4 { # 4.Bc4 }
+  4... Nf6
+  5. d3
+  5... c6 { Enlève les cases b5 et d5 au cavalier c3. [%csl Gb5,Gd5] }
+  6. Bd2
+  6... Qc7 { Le fou d2 vise la dame : un saut du cavalier c3 la gagnerait. [%cal Rd2a5] } )
+4... Nf6
+5. Nf3
+5... c6 { Libère c7 pour la dame et enlève b5 et d5 au cavalier c3. [%csl Gb5,Gd5] }
+6. Bc4
+( 6. Ne5 { # Classique, 6.Ne5 }
+  6... Be6 { Protège f7, que viseraient le cavalier e5 et le fou à venir en c4. [%csl Gf7] }
+  7. Bc4
+  7... Bxc4 { Échange le fou le plus dangereux pour le roque noir. }
+  8. Nxc4
+  8... Qd8 )
+6... Bf5 { Le fou sort avant ...e6, qui l'aurait enfermé. [%cal Gc8f5] }
+7. Bd2
+7... e6 { Soutient le centre et ouvre la diagonale du fou f8 vers b4. [%cal Gf8b4] }
+8. Qe2
+( 8. Nd5 { # Classique, 8.Nd5 }
+  8... Qd8
+  9. Nxf6+
+  9... Qxf6 { Reprend de la dame pour garder intacts les pions devant le roque. [%csl Gf7,Gg7,Gh7] }
+  10. Qe2
+  10... Nd7 { Couvre e5 et prépare ...Nb6, qui chassera le fou c4. [%cal Gd7b6,Gb6c4] } )
+8... Bb4 { Gêne le cavalier c3, qui défend d5 et e4, avant de roquer. [%cal Gb4c3] }
+9. O-O-O
+9... Nbd7 { Développe et couvre e5, la case rêvée du cavalier blanc. [%csl Ge5] }
+10. a3
+10... Bxc3
+11. Bxc3
+11... Qc7 { La dame échappe au fou c3 et vise h2 par la diagonale b8-h2. [%cal Gc7h2] }
+*

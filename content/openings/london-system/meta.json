@@ -1,0 +1,11 @@
+{
+  "id": "london-system",
+  "name": "Système de Londres",
+  "eco": ["A45", "A48", "D00", "D02"],
+  "side": "white",
+  "level": "beginner",
+  "popularity": 7,
+  "keyPosition": "r1bq1rk1/pp3ppp/2nbpn2/2pp4/3P4/2PBPNB1/PP1N1PPP/R2QK2R b KQ - 6 8",
+  "summary": "Les Blancs sortent le fou en f4, puis bâtissent la même structure solide (d4, e3, c3) contre presque tout. Peu de théorie, des plans clairs.",
+  "reviewed": false
+}

@@ -1,0 +1,77 @@
+[Event "Défense est-indienne"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. d4 { # Classique, 10.Be3 }
+1... Nf6 { Contrôle e4 sans dévoiler encore la structure de pions noire. [%cal Gf6e4] }
+2. c4
+2... g6 { Prépare le fianchetto : le fou g7 pèsera sur toute la grande diagonale. }
+3. Nc3
+3... Bg7 { Le fou vise d4 et, plus loin, l'aile dame blanche. [%cal Gg7b2] }
+4. e4
+4... d6 { Les Noirs cèdent le centre pour l'instant ; d6 soutiendra la poussée ...e5. [%cal Ge7e5] }
+5. Nf3
+( 5. f3 { # Sämisch, 5.f3 }
+  5... O-O
+  6. Be3
+  6... e5 { Même idée qu'en ligne principale : contester d4 malgré la chaîne e4-f3. [%cal Ge5d4] }
+  7. d5
+  7... c6 { Ouvre la colonne c pour attaquer le centre blanc par le flanc. [%cal Gc6d5] }
+  8. Bd3
+  8... cxd5
+  9. cxd5
+  9... Nh5 { Libère le pion f pour ...f5, le seul moyen de contester e4. [%cal Gf7f5] }
+  10. Nge2
+  10... f5 { Attaque e4 : les Noirs ouvrent des lignes pour leurs pièces. [%cal Gf5e4] }
+  11. exf5
+  11... gxf5 { Reprend du pion g pour garder le contrôle de e4 et ouvrir la colonne g. [%csl Ge4] } )
+5... O-O
+6. Be2
+6... e5 { Le coup clé : attaque d4 et réclame sa part du centre. [%cal Ge5d4] }
+7. O-O
+( 7. d5 { # Petrosian, 7.d5 }
+  7... a5 { Empêche b4 et réserve la case c5 au cavalier b8. [%csl Gb4,Gc5] }
+  8. Bg5
+  8... h6 { Chasse le fou qui clouait le cavalier f6 sur la dame. }
+  9. Bh4
+  9... Na6 { Vise c5, d'où le cavalier gênera tout le centre blanc. [%cal Ga6c5] }
+  10. Nd2
+  10... Qe8 { Sort du clouage du fou h4 et prépare ...Nh7 puis ...f5. [%cal Gf6h7,Gf7f5] }
+  11. O-O
+  11... Nh7 { Libère le pion f : ...f5 reste le levier principal des Noirs. [%cal Gf7f5] } )
+( 7. dxe5 { # Échange, 7.dxe5 }
+  7... dxe5
+  8. Qxd8
+  8... Rxd8
+  9. Bg5
+  9... Re8 { Soutient e5 et sort la tour du clouage du fou g5. [%cal Ge8e5] }
+  10. Nd5
+  10... Nxd5 { Élimine le cavalier qui menaçait Nc7, une fourchette des deux tours. [%cal Rd5c7] }
+  11. cxd5
+  11... c6 { Défie le pion d5 avant que les Blancs ne le soutiennent par Bc4. [%cal Gc6d5] } )
+7... Nc6 { Ajoute une pression sur d4 : les Blancs doivent fixer le centre. [%cal Gc6d4,Ge5d4] }
+8. d5
+8... Ne7 { Le centre est fermé : le cavalier se replace pour soutenir ...f5. [%cal Gf7f5] }
+9. Ne1
+( 9. b4 { # Attaque Bayonet, 9.b4 }
+  9... Nh5 { Libère le pion f et guette la case f4. [%cal Gf7f5,Gh5f4] }
+  10. Re1
+  10... f5 { Frappe e4 : c'est la contre-attaque typique sur l'aile roi. [%cal Gf5e4] }
+  11. Ng5
+  11... Nf6 { Le cavalier quitte le bord et revient presser e4. [%cal Gf6e4] } )
+9... Nd7 { Libère le pion f pour ...f5, le levier typique de l'aile roi. [%cal Gf7f5] }
+10. Be3
+( 10. Nd3 { # Classique, 10.Nd3 }
+  10... f5 { Attaque e4 : les Noirs ouvrent le jeu du côté du roi blanc. [%cal Gf5e4] }
+  11. Bd2
+  11... Nf6 { Le cavalier revient peser sur e4 et soutiendra l'assaut à l'aile roi. [%cal Gf6e4] }
+  12. f3
+  12... f4 { Ferme le centre et gagne de l'espace : place à ...g5-g4. [%cal Gg6g5,Gg5g4] }
+  13. c5
+  13... g5 { Chacun attaque sur son aile : les Blancs à l'aile dame, les Noirs vers g4. [%cal Gg5g4] } )
+10... f5 { Attaque e4 et ouvre la colonne f vers le roi blanc. [%cal Gf5e4] }
+11. f3
+11... f4 { Gagne de l'espace et chasse le fou e3 avec gain de temps. [%cal Gf4e3] }
+12. Bf2
+12... g5 { Les pions marchent vers g4 : l'attaque contre le roi blanc commence. [%cal Gg5g4] }
+*

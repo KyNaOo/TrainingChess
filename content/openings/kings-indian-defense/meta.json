@@ -1,0 +1,11 @@
+{
+  "id": "kings-indian-defense",
+  "name": "Défense est-indienne",
+  "eco": ["E62", "E80", "E92", "E94", "E97", "E99"],
+  "side": "black",
+  "level": "advanced",
+  "popularity": 9,
+  "keyPosition": "rnbq1rk1/ppp2pbp/3p1np1/4p3/2PPP3/2N2N2/PP2BPPP/R1BQK2R w KQ - 0 7",
+  "summary": "Les Noirs laissent les Blancs bâtir un grand centre, puis le frappent par ...e5. Quand le centre se ferme, chacun attaque sur son aile : les Noirs avec ...f5 vers le roi blanc.",
+  "reviewed": false
+}

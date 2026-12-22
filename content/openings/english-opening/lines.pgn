@@ -1,0 +1,84 @@
+[Event "Partie anglaise"]
+[Site "https://github.com/KyNaOo/TrainingChess"]
+[Result "*"]
+
+1. c4 { # Quatre cavaliers, 4...d5 }
+1... e5
+( 1... c5 { # Symétrique, 5...e5 }
+  2. Nc3 { Contrôle d5, la case que vise tout le jeu blanc dans l'Anglaise. [%csl Gd5] }
+  2... Nc6
+  3. g3 { Prépare le fianchetto : le fou g2 sera la pièce maîtresse des Blancs. [%cal Gf1g2] }
+  3... g6
+  4. Bg2 { Le fou vise d5 et b7 par la grande diagonale. [%cal Gg2b7] }
+  4... Bg7
+  5. Nf3
+  5... e5
+  6. O-O
+  6... Nge7
+  7. a3 { Prépare b4 : les Blancs attaquent l'aile dame, où se trouve le pion c5. [%cal Gb2b4] }
+  7... O-O
+  8. Rb1 { La tour soutient b4, qui ouvrira la colonne b. [%cal Gb1b4] }
+  8... a5
+  9. Ne1 { Dégage la diagonale du fou g2 et file en c2 pour soutenir b4. [%cal Ge1c2,Gc2b4] }
+  9... d6
+  10. Nc2 { Avec le cavalier en renfort, b4 est prêt malgré ...a5. [%cal Gb2b4] } )
+( 1... Nf6 { # Anglo-indienne, 2...g6 }
+  2. Nc3 { Contrôle d5 et e4 sans encore engager les pions centraux. [%csl Gd5,Ge4] }
+  2... g6
+  3. g3 { Même plan contre tout : fianchetto, puis jeu sur la grande diagonale. [%cal Gf1g2] }
+  3... Bg7
+  4. Bg2
+  4... O-O
+  5. Nf3
+  5... d6
+  6. O-O
+  6... e5
+  7. d3 { Contrôle e4 et ouvre la diagonale du fou c1, sans ouvrir le centre. [%csl Ge4] }
+  7... Nc6
+  8. Rb1 { Prépare b4-b5 : l'attaque blanche se joue à l'aile dame. [%cal Gb2b4,Gb4b5] }
+  8... a5
+  9. a3 { Soutient b4 malgré ...a5, qui voulait l'empêcher. [%cal Ga3b4] }
+  9... h6
+  10. b4 { Ouvre la colonne b pour la tour b1. [%cal Gb1b7] }
+  10... axb4
+  11. axb4 { b4 reste soutenu par la tour, prêt à avancer en b5. [%cal Gb4b5] } )
+2. Nc3 { Contrôle d5 : avec c4, les Blancs visent cette case clé. [%csl Gd5] }
+2... Nf6
+3. Nf3 { Développe en attaquant e5 : les Noirs doivent le défendre. [%cal Gf3e5] }
+3... Nc6
+4. g3 { Prépare Bg2 : le fou pèsera sur d5 et la grande diagonale. [%cal Gf1g2] }
+4... d5
+( 4... Bb4 { # Quatre cavaliers, 4...Bb4 }
+  5. Bg2
+  5... O-O
+  6. O-O
+  6... e4
+  7. Ng5 { Attaque e4 tout de suite : ce pion avancé deviendra une cible. [%cal Gg5e4] }
+  7... Bxc3
+  8. bxc3 { Reprend vers le centre : le pion c3 contrôlera d4. [%csl Gd4] }
+  8... Re8
+  9. f3 { Frappe e4 pour ouvrir la colonne f à la tour f1. [%cal Gf3e4] }
+  9... exf3
+  ( 9... e3 { # Quatre cavaliers, 9...e3 (gambit) }
+    10. d3 { Ne prend pas : dxe3 abîmerait les pions ; isolé, e3 pourra être attaqué. [%csl Re3] }
+    10... d5
+    11. Qb3 { Attaque b7 par la colonne b ouverte. [%cal Gb3b7] } )
+  10. Nxf3 { Le cavalier revient au centre, d'où il surveille d4 et e5. [%csl Gd4,Ge5] }
+  10... d5
+  11. d4 { Bâtit un centre solide avec c3 et d4, la colonne f ouverte en plus. [%csl Gd4] } )
+5. cxd5 { Échange le pion c contre un pion central : le centre noir s'allège. }
+5... Nxd5
+6. Bg2 { Le fou vise le cavalier d5 : c'est une Sicilienne Dragon inversée. [%cal Gg2d5] }
+6... Nb6
+7. O-O
+7... Be7
+8. a3 { Prépare b4 : les Blancs attaquent à l'aile dame. [%cal Gb2b4] }
+8... O-O
+9. b4 { Gagne de l'espace et menace b5, qui chasserait le cavalier c6. [%cal Gb4b5] }
+9... Be6
+10. Rb1 { La tour soutient b4 et la future poussée b5. [%cal Gb1b4] }
+10... f6
+11. d3 { Ouvre la diagonale du fou c1 et contrôle e4. [%csl Ge4] }
+11... a5
+12. b5 { Chasse le cavalier c6 et gagne encore de l'espace à l'aile dame. [%cal Gb5c6] }
+*

@@ -1,0 +1,11 @@
+{
+  "id": "english-opening",
+  "name": "Partie anglaise",
+  "eco": ["A16", "A29", "A37"],
+  "side": "white",
+  "level": "intermediate",
+  "popularity": 10,
+  "keyPosition": "r1bqkb1r/pppp1ppp/2n2n2/4p3/2P5/2N2NP1/PP1PPP1P/R1BQKB1R b KQkq - 0 4",
+  "summary": "Les Blancs ouvrent par c4, puis jouent Nc3, g3 et Bg2 : une Sicilienne à couleurs inversées. Le fou g2 pèse sur le centre et le plan type est a3, Rb1 puis b4 à l'aile dame.",
+  "reviewed": false
+}

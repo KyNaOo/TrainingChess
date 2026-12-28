@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Board } from "@/features/board/Board";
+import { CompletedBadge } from "@/features/progress/CompletedBadge";
 import { ReviewBadge } from "@/features/review/ReviewBadge";
 import { formatCount } from "@/lib/format";
 import { strings } from "@/lib/strings";
@@ -7,13 +8,15 @@ import { type OpeningCard, openingHref } from "./cards";
 
 export interface OpeningCardViewProps {
   card: OpeningCard;
+  /** Meilleur score (0 à 1), ou `undefined` si l'ouverture n'a jamais été terminée. */
+  bestScore?: number | undefined;
 }
 
 /**
  * Carte d'une ouverture. Le lien porte sur le nom (nom accessible court et
  * exact) ; un pseudo-élément l'étend à toute la carte pour le clic et le toucher.
  */
-export function OpeningCardView({ card }: OpeningCardViewProps) {
+export function OpeningCardView({ card, bestScore }: OpeningCardViewProps) {
   return (
     <article
       className={
@@ -50,7 +53,10 @@ export function OpeningCardView({ card }: OpeningCardViewProps) {
         <span aria-hidden="true">{strings.dashboard.separator}</span>
         <span className="tabular-nums">{formatCount(card.lineCount, strings.dashboard.lineCount)}</span>
       </p>
-      <ReviewBadge reviewed={card.reviewed} className="mt-auto" />
+      <div className="mt-auto flex flex-wrap gap-1.5">
+        {bestScore !== undefined && <CompletedBadge bestScore={bestScore} />}
+        <ReviewBadge reviewed={card.reviewed} />
+      </div>
     </article>
   );
 }

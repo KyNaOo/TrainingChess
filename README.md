@@ -21,7 +21,7 @@ Site web gratuit et open source pour **apprendre une ouverture d'échecs en une 
    - Un panneau à droite (en dessous sur mobile) : résumé repliable de l'ouverture, consigne, retours « Bon coup » / « Pas tout à fait » annoncés aux lecteurs d'écran.
 3. **Bilan**, quand chaque ligne a été réussie : taux de coups trouvés du premier coup, lignes les plus ratées, « Recommencer » ou « Choisir une autre ouverture ».
 
-La session vit en mémoire : recharger la page la recommence.
+La session vit en mémoire : recharger la page la recommence. Seuls les ouvertures terminées et leur meilleur score sont gardés, dans le navigateur (`localStorage`), pour afficher un badge « Terminée » sur le tableau de bord ; si le stockage est bloqué, le site fonctionne sans.
 
 ## Installation locale
 
@@ -81,12 +81,14 @@ src/
     board/               wrapper chessground : interactif ou miniature
     dashboard/           grille des ouvertures, filtres et recherche
     session/             écran unique (SessionScreen), bilan, store Zustand, view.ts
+    progress/            badge « Terminée » et meilleur score
     review/              badge « Contenu en cours de relecture »
   domain/                aucun import React ni Next
     chess/               helpers chessops : positions, SAN/UCI, commentaires PGN
     content/             schémas Zod du contenu, extraction des lignes d'un PGN, filtres du tableau de bord
     session/             arbre des coups, machine à états, file d'entraînement, score
-  lib/                   chaînes d'interface (français), formatage, accès au contenu
+    progress/            ouvertures terminées et meilleur score
+  lib/                   chaînes d'interface (français), formatage, accès au contenu et au localStorage
 tests/e2e/               Playwright
 ```
 
@@ -96,7 +98,7 @@ tests/e2e/               Playwright
 
 ### Un site 100 % statique
 
-Le produit tient dans le navigateur : le contenu est connu au build, la session vit en mémoire, et rien n'a besoin d'être enregistré. Next.js produit donc un export statique (`output: "export"`) : une page HTML par ouverture, hébergée gratuitement, sans backend, sans base de données ni appel d'API au runtime. Il n'y a rien à maintenir côté serveur ni à sécuriser, et le site est rapide partout.
+Le produit tient dans le navigateur : le contenu est connu au build, la session vit en mémoire, et le seul souvenir gardé (ouvertures terminées, meilleur score) reste dans le `localStorage` du navigateur. Next.js produit donc un export statique (`output: "export"`) : une page HTML par ouverture, hébergée gratuitement, sans backend, sans base de données ni appel d'API au runtime. Il n'y a rien à maintenir côté serveur ni à sécuriser, et le site est rapide partout.
 
 ### Un contenu en PGN, validé au build
 

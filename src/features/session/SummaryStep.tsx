@@ -6,6 +6,7 @@ import type { Opening } from "@/domain/content/schema";
 import type { TrainerState } from "@/domain/session/trainer";
 import { computeScore } from "@/domain/session/score";
 import { formatPercent } from "@/lib/format";
+import { progressStorage } from "@/lib/progress-storage";
 import { strings } from "@/lib/strings";
 import { buttonClass, primaryButtonClass } from "./styles";
 
@@ -26,6 +27,11 @@ export function SummaryStep({ opening, state, onRestart }: SummaryStepProps) {
   useEffect(() => {
     titleRef.current?.focus();
   }, []);
+
+  // Seule trace gardée entre deux visites. Sans danger si l'effet est rejoué : seul le meilleur score compte.
+  useEffect(() => {
+    if (score.successRate !== null) progressStorage.record(opening.id, score.successRate);
+  }, [opening.id, score.successRate]);
 
   return (
     <div className="flex flex-col gap-6" data-testid="summary">

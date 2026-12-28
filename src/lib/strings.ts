@@ -137,6 +137,14 @@ export const strings = {
     pendingDescription: "Les lignes et les explications n'ont pas encore été vérifiées par un joueur confirmé.",
   },
 
+  /** Badge d'une ouverture déjà terminée, sur sa carte du tableau de bord. */
+  progress: {
+    icon: "✓",
+    completed: "Terminée",
+    /** Suivi du meilleur score ; lu par les lecteurs d'écran et repris en infobulle. */
+    bestScore: "Meilleur score :",
+  },
+
   /** Écran de fin. */
   summary: {
     title: "Session terminée",

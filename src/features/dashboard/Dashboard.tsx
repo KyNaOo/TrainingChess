@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { filterOpenings, NO_FILTERS, type OpeningFilters } from "@/domain/content/filter";
+import { useProgress } from "@/features/progress/useProgress";
 import { formatCount } from "@/lib/format";
 import { strings } from "@/lib/strings";
 import type { OpeningCard } from "./cards";
@@ -25,6 +26,7 @@ export interface DashboardProps {
 export function Dashboard({ cards }: DashboardProps) {
   const [filters, setFilters] = useState<OpeningFilters>(NO_FILTERS);
   const visible = useMemo(() => filterOpenings(cards, filters), [cards, filters]);
+  const progress = useProgress();
   const searchId = useId();
   const update = (change: Partial<OpeningFilters>) => setFilters((current) => ({ ...current, ...change }));
 
@@ -90,7 +92,7 @@ export function Dashboard({ cards }: DashboardProps) {
         <ul aria-label={strings.dashboard.openingsLabel} className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
           {visible.map((card) => (
             <li key={card.id}>
-              <OpeningCardView card={card} />
+              <OpeningCardView card={card} bestScore={progress.get(card.id)} />
             </li>
           ))}
         </ul>
